@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Collezione 2 Euro Commemorativi</title>
+  <title>Collezione 2 Euro Commemorativi (2004-2026)</title>
   <style>
     :root {
       --primary: #1a56db; --bg: #f3f4f6; --card: #ffffff; --text: #111827;
       --muted: #6b7280; --owned: #d1fae5; --owned-border: #10b981; --missing-border: #ef4444;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: auto; background: var(--bg); color: var(--text); padding: 16px; max-width: 800px; }
+    body { margin: auto; background: var(--bg); color: var(--text); padding: 16px; max-width: 850px; }
     header, .scan-section, .stats { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 16px; }
     h1 { margin: 0 0 12px 0; font-size: 1.4rem; }
     .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
@@ -23,19 +23,21 @@
     input[type="file"] { display: none; }
     #preview { max-width: 180px; max-height: 180px; border-radius: 50%; margin: 12px auto; display: none; border: 3px solid var(--primary); object-fit: cover; }
     #status, #syncStatus { margin-top: 8px; font-size: 0.9rem; font-weight: 500; color: var(--primary); }
-    .stats { display: flex; justify-content: space-between; font-weight: 600; }
-    .filters { display: flex; gap: 8px; margin-bottom: 16px; }
+    .stats { display: flex; justify-content: space-between; font-weight: 600; flex-wrap: wrap; gap: 8px; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 600px) { .filters { grid-template-columns: 1fr; } }
     .year-group { margin-bottom: 20px; }
     .year-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 2px solid #d1d5db; }
-    .coin-card { background: var(--card); padding: 12px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--missing-border); }
+    .coin-card { background: var(--card); padding: 12px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--missing-border); gap: 8px; }
     .coin-card.owned { background: var(--owned); border-left-color: var(--owned-border); }
     .coin-country { font-weight: bold; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; }
     .coin-title { font-weight: 600; margin: 2px 0; }
   </style>
 </head>
 <body>
+
 <header>
-  <h1>🪙 Collezione 2€ Commemorativi</h1>
+  <h1>🪙 Collezione 2€ Commemorativi (2004–2026)</h1>
   <div class="config-grid">
     <input type="password" id="apiKey" placeholder="Gemini API Key (AIzaSy...)">
     <input type="text" id="ghRepo" placeholder="Repo GitHub (es. utente/collezione-euro)">
@@ -58,6 +60,7 @@
 <div class="stats">
   <span>Possedute: <span id="ownedCount">0</span></span>
   <span>Mancanti: <span id="missingCount">0</span></span>
+  <span>Totale Catalogo: <span id="totalCount">0</span></span>
 </div>
 
 <div class="filters">
@@ -67,26 +70,164 @@
     <option value="owned">Solo quelle che ho</option>
   </select>
   <select id="filterYear">
-    <option value="all">Tutti gli anni</option>
+    <option value="all">Tutti gli anni (2004-2026)</option>
+  </select>
+  <select id="filterCountry">
+    <option value="all">Tutti i Paesi</option>
   </select>
 </div>
 
 <div id="catalogContainer"></div>
-
 <script>
   const FILE_PATH = 'collezione.json';
-  const GH_URL = 'https://github.com';
-  const GEMINI_URL = 'https://googleapis.com';
+  const GH_URL = ['https:/', 'https://github.com', 'repos'].join('/');
+  const GEMINI_URL = ['https:/', 'https://googleapis.com', 'v1beta', 'models', 'gemini-2.5-flash:generateContent?key='].join('/');
+
+  const EURO_COUNTRIES = [
+    "Andorra", "Austria", "Belgio", "Cipro", "Croazia", "Emissione Comune", "Estonia",
+    "Finlandia", "Francia", "Germania", "Grecia", "Irlanda", "Italia", "Lettonia",
+    "Lituania", "Lussemburgo", "Malta", "Monaco", "Paesi Bassi", "Portogallo",
+    "San Marino", "Slovacchia", "Slovenia", "Spagna", "Vaticano"
+  ];
 
   const DEFAULT_CATALOG = [
     { id: "2004-GR-Olimpiadi", year: 2004, country: "Grecia", title: "Giochi Olimpici di Atene 2004" },
-    { id: "2004-IT-WFP", year: 2004, country: "Italia", title: "World Food Programme" },
-    { id: "2007-ALL-Trattati", year: 2007, country: "Emissione Comune", title: "50° Anniversario Trattati di Roma" },
-    { id: "2022-IT-FalconeBorsellino", year: 2022, country: "Italia", title: "30° Anniversario Falcone e Borsellino" },
+    { id: "2004-FI-Allargamento", year: 2004, country: "Finlandia", title: "Allargamento Unione Europea a 10 nuovi Stati" },
+    { id: "2004-LU-Monogramma", year: 2004, country: "Lussemburgo", title: "Effigie e monogramma del Granduca Henri" },
+    { id: "2004-IT-WFP", year: 2004, country: "Italia", title: "5° decennio del World Food Programme" },
+    { id: "2004-SM-Borghesi", year: 2004, country: "San Marino", title: "Bartolomeo Borghesi" },
+    { id: "2004-VA-Stato", year: 2004, country: "Vaticano", title: "75° Anniversario fondazione Stato Città del Vaticano" },
+    { id: "2005-LU-Adolphe", year: 2005, country: "Lussemburgo", title: "50° compleanno Granduca Henri e centenario morte Adolphe" },
+    { id: "2005-BE-Unione", year: 2005, country: "Belgio", title: "Unione Economica Belgo-Lussemburghese" },
+    { id: "2005-ES-Chisciotte", year: 2005, country: "Spagna", title: "4° centenario prima edizione Don Chisciotte" },
+    { id: "2005-AT-Trattato", year: 2005, country: "Austria", title: "50° Anniversario Trattato di Stato austriaco" },
+    { id: "2005-FI-ONU", year: 2005, country: "Finlandia", title: "60° Anniversario ONU e 50° adesione Finlandia" },
+    { id: "2005-IT-Costituzione", year: 2005, country: "Italia", title: "1° Anniversario firma Costituzione Europea" },
+    { id: "2005-SM-Galileo", year: 2005, country: "San Marino", title: "Anno Mondiale della Fisica - Galileo Galilei" },
+    { id: "2005-VA-GMG", year: 2005, country: "Vaticano", title: "XX Giornata Mondiale della Gioventù a Colonia" },
+    { id: "2006-IT-Torino", year: 2006, country: "Italia", title: "XX Giochi Olimpici Invernali Torino 2006" },
+    { id: "2006-LU-Guillaume", year: 2006, country: "Lussemburgo", title: "25° compleanno Granduca ereditario Guillaume" },
+    { id: "2006-DE-Holstentor", year: 2006, country: "Germania", title: "Schleswig-Holstein (Holstentor a Lubecca)" },
+    { id: "2006-BE-Atomium", year: 2006, country: "Belgio", title: "Ristrutturazione dell'Atomium di Bruxelles" },
+    { id: "2006-FI-Suffragio", year: 2006, country: "Finlandia", title: "Centenario del suffragio universale e paritario" },
+    { id: "2006-SM-Colombo", year: 2006, country: "San Marino", title: "500° Anniversario scomparsa Cristoforo Colombo" },
+    { id: "2006-VA-Guardia", year: 2006, country: "Vaticano", title: "5° Centenario Guardia Svizzera Pontificia" },
+    { id: "2007-ALL-Trattati", year: 2007, country: "Emissione Comune", title: "50° Anniversario Trattati di Roma (tutti i 13 Paesi)" },
+    { id: "2007-DE-Mecklenburg", year: 2007, country: "Germania", title: "Meclemburgo-Pomerania Anteriore (Castello di Schwerin)" },
+    { id: "2007-LU-Palazzo", year: 2007, country: "Lussemburgo", title: "Palazzo Granducale" },
+    { id: "2007-PT-Presidenza", year: 2007, country: "Portogallo", title: "Presidenza portoghese del Consiglio dell'UE" },
+    { id: "2007-MC-GraceKelly", year: 2007, country: "Monaco", title: "25° Anniversario scomparsa Principessa Grace" },
+    { id: "2007-SM-Garibaldi", year: 2007, country: "San Marino", title: "Bicentenario nascita Giuseppe Garibaldi" },
+    { id: "2007-VA-Benedetto", year: 2007, country: "Vaticano", title: "80° compleanno di Papa Benedetto XVI" },
+    { id: "2007-FI-Indipendenza", year: 2007, country: "Finlandia", title: "90° Anniversario indipendenza della Finlandia" },
+    { id: "2008-DE-Amburgo", year: 2008, country: "Germania", title: "Amburgo (Chiesa di San Michele)" },
+    { id: "2008-LU-Berg", year: 2008, country: "Lussemburgo", title: "Castello di Berg" },
+    { id: "2008-SM-Dialogo", year: 2008, country: "San Marino", title: "Anno Europeo del Dialogo Interculturale" },
+    { id: "2008-BE-DirittiUmani", year: 2008, country: "Belgio", title: "60° Anniversario Dichiarazione Universale Diritti Umani" },
+    { id: "2008-SI-Trubar", year: 2008, country: "Slovenia", title: "500° Anniversario nascita Primož Trubar" },
+    { id: "2008-FR-Presidenza", year: 2008, country: "Francia", title: "Presidenza francese del Consiglio dell'UE" },
+    { id: "2008-PT-DirittiUmani", year: 2008, country: "Portogallo", title: "60° Anniversario Dichiarazione Universale Diritti Umani" },
+    { id: "2008-VA-SanPaolo", year: 2008, country: "Vaticano", title: "Anno Paolino dedicato a San Paolo Apostolo" },
+    { id: "2008-IT-DirittiUmani", year: 2008, country: "Italia", title: "60° Anniversario Dichiarazione Universale Diritti Umani" },
+    { id: "2009-ALL-UEM", year: 2009, country: "Emissione Comune", title: "10° Anniversario Unione Economica e Monetaria (16 Paesi)" },
+    { id: "2009-LU-Charlotte", year: 2009, country: "Lussemburgo", title: "90° Anniversario ascesa al trono Granduchessa Charlotte" },
+    { id: "2009-DE-Saarland", year: 2009, country: "Germania", title: "Saarland (Ludwigskirche a Saarbrücken)" },
+    { id: "2009-PT-Lusofonia", year: 2009, country: "Portogallo", title: "2i Giochi della Lusofonia a Lisbona" },
+    { id: "2009-SM-Creativita", year: 2009, country: "San Marino", title: "Anno Europeo della Creatività e dell'Innovazione" },
+    { id: "2009-BE-Braille", year: 2009, country: "Belgio", title: "Bicentenario nascita Louis Braille" },
+    { id: "2009-IT-Braille", year: 2009, country: "Italia", title: "Bicentenario nascita Louis Braille" },
+    { id: "2009-FI-Autonomia", year: 2009, country: "Finlandia", title: "200° Anniversario autonomia finlandese e Dieta di Porvoo" },
+    { id: "2009-VA-Astronomia", year: 2009, country: "Vaticano", title: "Anno Internazionale dell'Astronomia" },
+    { id: "2009-SK-Velluto", year: 2009, country: "Slovacchia", title: "20° Anniversario Rivoluzione di Velluto" },
+    { id: "2010-LU-Stemma", year: 2010, country: "Lussemburgo", title: "Stemma del Granduca Henri" },
+    { id: "2010-DE-Brema", year: 2010, country: "Germania", title: "Brema (Municipio e Statua di Rolando)" },
+    { id: "2010-ES-Cordova", year: 2010, country: "Spagna", title: "Centro storico di Cordova" },
+    { id: "2010-SI-OrtoBotanico", year: 2010, country: "Slovenia", title: "Bicentenario Orto Botanico di Lubiana" },
+    { id: "2010-FR-Appello18Giugno", year: 2010, country: "Francia", title: "70° Anniversario Appello del 18 giugno di De Gaulle" },
+    { id: "2010-BE-Presidenza", year: 2010, country: "Belgio", title: "Presidenza belga del Consiglio dell'UE" },
+    { id: "2010-IT-Cavour", year: 2010, country: "Italia", title: "Bicentenario nascita Camillo Benso conte di Cavour" },
+    { id: "2010-SM-Botticelli", year: 2010, country: "San Marino", title: "500° Anniversario scomparsa Sandro Botticelli" },
+    { id: "2010-PT-Repubblica", year: 2010, country: "Portogallo", title: "Centenario della Repubblica Portoghese" },
+    { id: "2010-VA-Sacerdotale", year: 2010, country: "Vaticano", title: "Anno Sacerdotale" },
+    { id: "2010-GR-Maratona", year: 2010, country: "Grecia", title: "2500° Anniversario Battaglia di Maratona" },
+    { id: "2010-FI-Marco", year: 2010, country: "Finlandia", title: "150° Anniversario decreto monetario finlandese" },
+    { id: "2011-SK-Visegrad", year: 2011, country: "Slovacchia", title: "20° Anniversario Gruppo di Visegrád" },
+    { id: "2011-NL-Erasmo", year: 2011, country: "Paesi Bassi", title: "500° Anniversario Elogio della Follia di Erasmo" },
+    { id: "2011-DE-Renania", year: 2011, country: "Germania", title: "Renania Settentrionale-Vestfalia (Duomo di Colonia)" },
+    { id: "2011-LU-Jean", year: 2011, country: "Lussemburgo", title: "50° Anniversario nomina Granduca Jean" },
+    { id: "2011-ES-Alhambra", year: 2011, country: "Spagna", title: "Patio de los Leones dell'Alhambra di Granada" },
+    { id: "2011-SI-Rozman", year: 2011, country: "Slovenia", title: "Centenario nascita Franc Rozman" },
+    { id: "2011-IT-Unita", year: 2011, country: "Italia", title: "150° Anniversario Unità d'Italia" },
+    { id: "2011-BE-Donne", year: 2011, country: "Belgio", title: "Centenario Giornata Internazionale della Donna" },
+    { id: "2011-SM-Vasari", year: 2011, country: "San Marino", title: "500° Anniversario nascita Giorgio Vasari" },
+    { id: "2011-FR-Musica", year: 2011, country: "Francia", title: "30° Anniversario Festa della Musica" },
+    { id: "2011-GR-SpecialOlympics", year: 2011, country: "Grecia", title: "Giochi Mondiali Special Olympics Atene 2011" },
+    { id: "2011-MC-Matrimonio", year: 2011, country: "Monaco", title: "Matrimonio Principe Alberto II e Charlene Wittstock" },
+    { id: "2011-PT-Pinto", year: 2011, country: "Portogallo", title: "500° Anniversario nascita Fernão Mendes Pinto" },
+    { id: "2011-FI-Banca", year: 2011, country: "Finlandia", title: "Bicentenario Banca di Finlandia" },
+    { id: "2011-MT-Elezioni", year: 2011, country: "Malta", title: "Prime elezioni dei rappresentanti 1849" },
+    { id: "2011-VA-GMGMadrid", year: 2011, country: "Vaticano", title: "XXVI Giornata Mondiale della Gioventù a Madrid" },
+    { id: "2012-ALL-Euro", year: 2012, country: "Emissione Comune", title: "10 anni banconote e monete in Euro (17 Paesi)" },
+    { id: "2012-DE-Baviera", year: 2012, country: "Germania", title: "Baviera (Castello di Neuschwanstein)" },
+    { id: "2012-LU-GuillaumeIV", year: 2012, country: "Lussemburgo", title: "Centenario morte Granduca Guillaume IV" },
+    { id: "2012-ES-Burgos", year: 2012, country: "Spagna", title: "Cattedrale di Burgos" },
+    { id: "2012-IT-Pascoli", year: 2012, country: "Italia", title: "Centenario scomparsa Giovanni Pascoli" },
+    { id: "2012-BE-Elisabetta", year: 2012, country: "Belgio", title: "75° Anniversario Concorso Regina Elisabetta" },
+    { id: "2012-PT-Guimaraes", year: 2012, country: "Portogallo", title: "Guimarães Capitale Europea della Cultura 2012" },
+    { id: "2012-FR-AbbePierre", year: 2012, country: "Francia", title: "Centenario nascita Abbé Pierre" },
+    { id: "2012-MC-Lucien", year: 2012, country: "Monaco", title: "500° Anniversario sovranità di Monaco (Lucien I)" },
+    { id: "2012-MT-Maggioranza", year: 2012, country: "Malta", title: "Rappresentanza maggioritaria 1887" },
+    { id: "2012-FI-Schjerfbeck", year: 2012, country: "Finlandia", title: "150° Anniversario nascita Helene Schjerfbeck" },
+    { id: "2012-VA-Famiglie", year: 2012, country: "Vaticano", title: "VII Incontro Mondiale delle Famiglie a Milano" },
+    { id: "2012-LU-Matrimonio", year: 2012, country: "Lussemburgo", title: "Matrimonio Granduca ereditario Guillaume e Stéphanie" },
+    { id: "2013-FR-Eliseo", year: 2013, country: "Francia", title: "50° Anniversario Trattato dell'Eliseo" },
+    { id: "2013-DE-Eliseo", year: 2013, country: "Germania", title: "50° Anniversario Trattato dell'Eliseo" },
+    { id: "2013-DE-Baden", year: 2013, country: "Germania", title: "Baden-Württemberg (Monastero di Maulbronn)" },
+    { id: "2013-SI-Postumia", year: 2013, country: "Slovenia", title: "800° Anniversario scoperta Grotte di Postumia" },
+    { id: "2013-NL-Annuncio", year: 2013, country: "Paesi Bassi", title: "Annuncio abdicazione Regina Beatrice" },
+    { id: "2013-ES-Escorial", year: 2013, country: "Spagna", title: "Monastero di San Lorenzo de El Escorial" },
+    { id: "2013-IT-Verdi", year: 2013, country: "Italia", title: "Bicentenario nascita Giuseppe Verdi" },
+    { id: "2013-VA-SedeVacante", year: 2013, country: "Vaticano", title: "Sede Vacante MMXIII" },
+    { id: "2013-IT-Boccaccio", year: 2013, country: "Italia", title: "700° Anniversario nascita Giovanni Boccaccio" },
+    { id: "2014-IT-Carabinieri", year: 2014, country: "Italia", title: "Bicentenario fondazione Arma dei Carabinieri" },
+    { id: "2014-IT-Galileo", year: 2014, country: "Italia", title: "450° Anniversario nascita Galileo Galilei" },
+    { id: "2014-FR-Dday", year: 2014, country: "Francia", title: "70° Anniversario Sbarco in Normandia (D-Day)" },
+    { id: "2014-ES-Gaudi", year: 2014, country: "Spagna", title: "Opere di Antoni Gaudí (Parco Güell)" },
+    { id: "2014-ES-FilippoVI", year: 2014, country: "Spagna", title: "Proclamazione di Re Filippo VI" },
+    { id: "2015-ALL-Bandiera", year: 2015, country: "Emissione Comune", title: "30° Anniversario Bandiera Europea (19 Paesi)" },
+    { id: "2015-DE-Riunificazione", year: 2015, country: "Germania", title: "25° Anniversario Riunificazione Tedesca" },
+    { id: "2015-IT-Expo", year: 2015, country: "Italia", title: "EXPO Milano 2015" },
+    { id: "2015-IT-Dante", year: 2015, country: "Italia", title: "750° Anniversario nascita Dante Alighieri" },
+    { id: "2016-FR-Euro2016", year: 2016, country: "Francia", title: "Campionati Europei di Calcio UEFA Euro 2016" },
+    { id: "2016-IE-RivoltaPasqua", year: 2016, country: "Irlanda", title: "Centenario della Rivolta di Pasqua del 1916" },
+    { id: "2016-IT-Donatello", year: 2016, country: "Italia", title: "550° Anniversario scomparsa Donatello" },
+    { id: "2016-IT-Plauto", year: 2016, country: "Italia", title: "2200° Anniversario scomparsa Tito Maccio Plauto" },
+    { id: "2017-IT-SanMarco", year: 2017, country: "Italia", title: "400° Anniversario completamento Basilica di San Marco" },
+    { id: "2017-IT-TitoLivio", year: 2017, country: "Italia", title: "Bimillenario scomparsa Tito Livio" },
+    { id: "2017-CY-Pafo", year: 2017, country: "Cipro", title: "Pafo Capitale Europea della Cultura 2017" },
+    { id: "2018-IT-Costituzione", year: 2018, country: "Italia", title: "70° Anniversario Costituzione Italiana" },
+    { id: "2018-IT-Salute", year: 2018, country: "Italia", title: "60° Anniversario Ministero della Salute" },
+    { id: "2018-FR-Veil", year: 2018, country: "Francia", title: "Simone Veil" },
+    { id: "2019-IT-Leonardo", year: 2019, country: "Italia", title: "500° Anniversario scomparsa Leonardo da Vinci" },
+    { id: "2019-FR-Asterix", year: 2019, country: "Francia", title: "60° Anniversario nascita di Asterix" },
+    { id: "2020-IT-VigiliFuoco", year: 2020, country: "Italia", title: "80° Anniversario Corpo Nazionale Vigili del Fuoco" },
+    { id: "2020-IT-Montessori", year: 2020, country: "Italia", title: "150° Anniversario nascita Maria Montessori" },
+    { id: "2021-IT-Roma", year: 2021, country: "Italia", title: "150° Anniversario Roma Capitale" },
+    { id: "2021-IT-Sanita", year: 2021, country: "Italia", title: "Professioni sanitarie (Grazie)" },
+    { id: "2022-ALL-Erasmus", year: 2022, country: "Emissione Comune", title: "35° Anniversario Programma Erasmus (19 Paesi)" },
+    { id: "2022-IT-Polizia", year: 2022, country: "Italia", title: "170° Anniversario Polizia di Stato" },
+    { id: "2022-IT-FalconeBorsellino", year: 2022, country: "Italia", title: "30° Anniversario scomparsa Falcone e Borsellino" },
     { id: "2023-IT-Aeronautica", year: 2023, country: "Italia", title: "Centenario Aeronautica Militare" },
-    { id: "2024-IT-GuardiaFinanza", year: 2024, country: "Italia", title: "250° Anniversario Guardia di Finanza" }
+    { id: "2023-IT-Manzoni", year: 2023, country: "Italia", title: "150° Anniversario scomparsa Alessandro Manzoni" },
+    { id: "2023-HR-Euro", year: 2023, country: "Croazia", title: "Introduzione dell'Euro in Croazia" },
+    { id: "2024-IT-GuardiaFinanza", year: 2024, country: "Italia", title: "250° Anniversario Guardia di Finanza" },
+    { id: "2024-IT-RitaLeviMontalcini", year: 2024, country: "Italia", title: "Rita Levi-Montalcini" },
+    { id: "2024-FR-OlimpiadiParigi", year: 2024, country: "Francia", title: "Giochi Olimpici e Paralimpici Parigi 2024" },
+    { id: "2025-IT-Giubileo", year: 2025, country: "Italia", title: "Giubileo 2025" },
+    { id: "2025-IT-Vespucci", year: 2025, country: "Italia", title: "Tour Mondiale Nave Amerigo Vespucci 2023-2025" },
+    { id: "2026-IT-MilanoCortina", year: 2026, country: "Italia", title: "XXV Giochi Olimpici Invernali Milano Cortina 2026" },
+    { id: "2026-IT-SanFrancesco", year: 2026, country: "Italia", title: "800° Anniversario scomparsa San Francesco d'Assisi" }
   ];
-
   let catalog = JSON.parse(localStorage.getItem('euro_catalog')) || DEFAULT_CATALOG;
   let ownedIds = JSON.parse(localStorage.getItem('euro_owned')) || [];
   let fileSha = null;
@@ -113,10 +254,12 @@
 
   document.getElementById('filterStatus').addEventListener('change', renderCatalog);
   document.getElementById('filterYear').addEventListener('change', renderCatalog);
+  document.getElementById('filterCountry').addEventListener('change', renderCatalog);
   document.getElementById('cameraInput').addEventListener('change', handleImage);
 
   function utf8ToB64(str) { return btoa(unescape(encodeURIComponent(str))); }
   function b64ToUtf8(str) { return decodeURIComponent(escape(atob(str))); }
+
   async function loadFromGitHub() {
     const repo = localStorage.getItem('gh_repo');
     const token = localStorage.getItem('gh_token');
@@ -125,7 +268,7 @@
 
     syncEl.textContent = '⏳ Caricamento dati da GitHub...';
     try {
-      const res = await fetch(GH_URL + repo + '/contents/' + FILE_PATH, {
+      const res = await fetch(GH_URL + '/' + repo + '/contents/' + FILE_PATH, {
         headers: {
           Authorization: 'Bearer ' + token,
           Accept: 'application/vnd.github+json'
@@ -136,10 +279,10 @@
         const data = await res.json();
         fileSha = data.sha;
         const parsed = JSON.parse(b64ToUtf8(data.content.replace(/\n/g, '')));
-        if (parsed.catalog) catalog = parsed.catalog;
+        if (parsed.catalog && parsed.catalog.length > 0) catalog = parsed.catalog;
         if (parsed.ownedIds) ownedIds = parsed.ownedIds;
         saveLocal();
-        populateYearFilter();
+        populateFilters();
         renderCatalog();
         syncEl.textContent = '✅ Sincronizzato con GitHub';
       } else if (res.status === 404) {
@@ -149,7 +292,7 @@
         syncEl.textContent = '❌ Errore GitHub (' + res.status + '): ' + (errData.message || 'controlla Repo e Token');
       }
     } catch (e) {
-      syncEl.textContent = '❌ Errore di rete durante la lettura da GitHub';
+      syncEl.textContent = '❌ Errore di rete: ' + e.message;
     }
   }
 
@@ -169,7 +312,7 @@
     if (fileSha) body.sha = fileSha;
 
     try {
-      const res = await fetch(GH_URL + repo + '/contents/' + FILE_PATH, {
+      const res = await fetch(GH_URL + '/' + repo + '/contents/' + FILE_PATH, {
         method: 'PUT',
         headers: {
           Authorization: 'Bearer ' + token,
@@ -186,7 +329,7 @@
         syncEl.textContent = '❌ Errore salvataggio: ' + (data.message || 'verifica permessi Token');
       }
     } catch (e) {
-      syncEl.textContent = '❌ Errore di rete durante il salvataggio';
+      syncEl.textContent = '❌ Errore di rete: ' + e.message;
     }
   }
 
@@ -194,16 +337,27 @@
     localStorage.setItem('euro_catalog', JSON.stringify(catalog));
     localStorage.setItem('euro_owned', JSON.stringify(ownedIds));
   }
-
-  function populateYearFilter() {
-    const years = [...new Set(catalog.map(c => c.year))].sort((a, b) => b - a);
-    const select = document.getElementById('filterYear');
-    select.innerHTML = '<option value="all">Tutti gli anni</option>';
-    years.forEach(y => {
+  function populateFilters() {
+    const yearSelect = document.getElementById('filterYear');
+    const currentYear = yearSelect.value;
+    yearSelect.innerHTML = '<option value="all">Tutti gli anni (2004-2026)</option>';
+    for (let y = 2026; y >= 2004; y--) {
       const opt = document.createElement('option');
       opt.value = y; opt.textContent = y;
-      select.appendChild(opt);
+      yearSelect.appendChild(opt);
+    }
+    yearSelect.value = currentYear || 'all';
+
+    const countrySelect = document.getElementById('filterCountry');
+    const currentCountry = countrySelect.value;
+    const allCountries = [...new Set([...EURO_COUNTRIES, ...catalog.map(c => c.country)])].sort();
+    countrySelect.innerHTML = '<option value="all">Tutti i Paesi (' + allCountries.length + ')</option>';
+    allCountries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c; opt.textContent = c;
+      countrySelect.appendChild(opt);
     });
+    countrySelect.value = currentCountry || 'all';
   }
 
   window.toggleOwned = async function(id) {
@@ -216,15 +370,18 @@
     const container = document.getElementById('catalogContainer');
     const statusFilter = document.getElementById('filterStatus').value;
     const yearFilter = document.getElementById('filterYear').value;
+    const countryFilter = document.getElementById('filterCountry').value;
 
     document.getElementById('ownedCount').textContent = ownedIds.length;
     document.getElementById('missingCount').textContent = Math.max(0, catalog.length - ownedIds.length);
+    document.getElementById('totalCount').textContent = catalog.length;
 
     const filtered = catalog.filter(c => {
       const isOwned = ownedIds.includes(c.id);
       if (statusFilter === 'owned' && !isOwned) return false;
       if (statusFilter === 'missing' && isOwned) return false;
       if (yearFilter !== 'all' && c.year.toString() !== yearFilter) return false;
+      if (countryFilter !== 'all' && c.country !== countryFilter) return false;
       return true;
     });
 
@@ -235,10 +392,17 @@
     }, {});
 
     container.innerHTML = '';
-    Object.keys(grouped).sort((a, b) => b - a).forEach(year => {
+    const sortedYears = Object.keys(grouped).sort((a, b) => b - a);
+
+    if (sortedYears.length === 0) {
+      container.innerHTML = '<p style="text-align:center; color:var(--muted);">Nessuna moneta trovata per questo filtro.</p>';
+      return;
+    }
+
+    sortedYears.forEach(year => {
       const groupDiv = document.createElement('div');
       groupDiv.className = 'year-group';
-      groupDiv.innerHTML = '<div class="year-title">Anno ' + year + '</div>';
+      groupDiv.innerHTML = '<div class="year-title">Anno ' + year + ' (' + grouped[year].length + ' monete)</div>';
       grouped[year].forEach(c => {
         const isOwned = ownedIds.includes(c.id);
         const card = document.createElement('div');
@@ -265,7 +429,7 @@
     const status = document.getElementById('status');
     preview.src = URL.createObjectURL(file);
     preview.style.display = 'block';
-    status.textContent = '🔍 Analisi della moneta...';
+    status.textContent = '🔍 Analisi della moneta con Gemini...';
 
     try {
       const base64Data = await new Promise((res, rej) => {
@@ -281,7 +445,7 @@
         body: JSON.stringify({
           contents: [{
             parts: [
-              { text: 'Identifica questa moneta da 2 euro commemorativa. Rispondi SOLO in JSON puro senza markdown: {"year": 2022, "country": "Italia", "title": "Titolo in italiano"} oppure {"error": "Non riconosciuta"}' },
+              { text: 'Identifica questa moneta da 2 euro commemorativa. Usa il nome del Paese in italiano (es. Italia, Francia, Germania, Spagna, Grecia, San Marino, Vaticano, Monaco, Andorra, Austria, Belgio, Cipro, Croazia, Estonia, Finlandia, Irlanda, Lettonia, Lituania, Lussemburgo, Malta, Paesi Bassi, Portogallo, Slovacchia, Slovenia). Rispondi SOLO in JSON puro senza markdown: {"year": 2022, "country": "Italia", "title": "Titolo in italiano"} oppure {"error": "Non riconosciuta"}' },
               { inline_data: { mime_type: file.type, data: base64Data } }
             ]
           }]
@@ -304,7 +468,7 @@
 
       if (!existing) {
         catalog.push({ id: coinId, year: result.year, country: result.country, title: result.title });
-        populateYearFilter();
+        populateFilters();
       }
       if (!ownedIds.includes(coinId)) ownedIds.push(coinId);
 
@@ -316,7 +480,7 @@
     }
   }
 
-  populateYearFilter();
+  populateFilters();
   renderCatalog();
   loadFromGitHub();
 </script>
