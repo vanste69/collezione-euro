@@ -37,15 +37,20 @@
 <body>
 
 <header>
-  <h1>🪙 Collezione 2€ Commemorativi (2004–2026)</h1>
-  <div class="config-grid">
-    <input type="password" id="apiKey" placeholder=" API Key (AIzaSy...)">
-    <input type="text" id="ghRepo" placeholder="Repo GitHub (es. utente/collezione-euro)">
-    <input type="password" id="ghToken" placeholder="GitHub Personal Access Token">
-    <button type="button" id="saveBtn">💾 Salva e Sincronizza</button>
-  </div>
+  <h1>🪙 Collezione 2€ Commemorativi</h1>
+  <details id="settingsBox" style="margin-bottom: 8px;">
+    <summary style="cursor: pointer; font-weight: 600; color: var(--primary); padding: 4px 0;">⚙️ Impostazioni Chiavi & Link Magico</summary>
+    <div class="config-grid" style="margin-top: 10px;">
+      <input type="password" id="apiKey" placeholder="Gemini API Key (AIzaSy...)">
+      <input type="text" id="ghRepo" placeholder="Repo GitHub (es. utente/collezione-euro)">
+      <input type="password" id="ghToken" placeholder="GitHub Personal Access Token">
+      <button type="button" id="saveBtn">💾 Salva e Sincronizza</button>
+      <button type="button" id="shareConfigBtn" class="secondary" style="grid-column: 1 / -1;">🔗 Copia Link Magico (per altri dispositivi)</button>
+    </div>
+  </details>
   <div id="syncStatus">Inserisci i dati sopra per sincronizzare con GitHub.</div>
 </header>
+
 
 <div class="scan-section">
   <label class="upload-btn">
@@ -244,9 +249,30 @@
   let ownedIds = JSON.parse(localStorage.getItem('euro_owned')) || [];
   let fileSha = null;
 
+  // Leggi eventuali chiavi dal Link Magico (#...) e salvale nel dispositivo
+  if (window.location.hash.length > 1) {
+    const params = new URLSearchParams(window.location.hash.substring(1));
+    if (params.get('k')) localStorage.setItem('gemini_api_key', params.get('k'));
+    if (params.get('r')) localStorage.setItem('gh_repo', params.get('r'));
+    if (params.get('t')) localStorage.setItem('gh_token', params.get('t'));
+    history.replaceState(null, '', window.location.pathname); // Pulisce l'URL dopo aver salvato
+  }
+
   document.getElementById('apiKey').value = localStorage.getItem('gemini_api_key') || '';
   document.getElementById('ghRepo').value = localStorage.getItem('gh_repo') || '';
   document.getElementById('ghToken').value = localStorage.getItem('gh_token') || '';
+
+  document.getElementById('shareConfigBtn').addEventListener('click', () => {
+    const k = localStorage.getItem('gemini_api_key') || '';
+    const r = localStorage.getItem('gh_repo') || '';
+    const t = localStorage.getItem('gh_token') || '';
+    if (!k || !r || !t) return alert('Inserisci e salva prima tutte e 3 le chiavi!');
+    const magicUrl = window.location.origin + window.location.pathname + '#k=' + encodeURIComponent(k) + '&r=' + encodeURIComponent(r) + '&t=' + encodeURIComponent(t);
+    navigator.clipboard.writeText(magicUrl).then(() => {
+      alert('✅ Link Magico copiato! Invialo a te stesso (es. su WhatsApp): aprendolo su un altro dispositivo avrai già chiavi e collezione sincronizzate.');
+    });
+  });
+
 
   document.getElementById('saveBtn').addEventListener('click', async () => {
     const apiKey = document.getElementById('apiKey').value.trim();
