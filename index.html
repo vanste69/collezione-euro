@@ -592,8 +592,9 @@ Rispondi SOLO con un array JSON puro senza markdown, così:
     btn.disabled = true;
     let totalAdded = 0;
 
-    for (let y = 2004; y <= 2026; y++) {
-      status.textContent = `⏳ Scaricamento anno ${y} di 2026 in corso... (aggiunte finora: ${totalAdded})`;
+    const currentYear = new Date().getFullYear();
+    for (let y = 2004; y <= currentYear; y++) {
+  status.textContent = `⏳ Scaricamento anno ${y} di ${currentYear} in corso... (aggiunte finora: ${totalAdded})`;
       const prompt = `Elenca TUTTE le monete da 2 euro commemorative ufficiali emesse da TUTTI i Paesi dell'area Euro nell'anno ${y} (incluse eventuali emissioni comuni).
 Usa i nomi dei Paesi in italiano (es. Italia, Francia, Germania, Spagna, Grecia, San Marino, Vaticano, Monaco, Andorra, Austria, Belgio, Cipro, Croazia, Estonia, Finlandia, Irlanda, Lettonia, Lituania, Lussemburgo, Malta, Paesi Bassi, Portogallo, Slovacchia, Slovenia, Emissione Comune).
 Rispondi SOLO con un array JSON puro senza markdown:
