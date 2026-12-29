@@ -76,6 +76,11 @@
     <option value="all">Tutti i Paesi</option>
   </select>
 </div>
+  <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+  <button type="button" id="aiFillBtn" style="flex: 2; background: #7c3aed;">✨ Scarica elenco ufficiale Anno/Paese con AI</button>
+  <button type="button" id="resetCatBtn" class="secondary" style="flex: 1;">🔄 Ripristina Base</button>
+</div>
+
 
 <div id="catalogContainer"></div>
 <script>
@@ -483,9 +488,101 @@
     }
   }
 
+    document.getElementById('resetCatBtn').addEventListener('click', async () => {
+    if (!confirm('Vuoi ricaricare nel catalogo tutte le 170+ monete base precaricate (mantenendo le tue spunte)?')) return;
+    DEFAULT_CATALOG.forEach(defCoin => {
+      const exists = catalog.some(c => c.id === defCoin.id || (c.year === defCoin.year && c.country === defCoin.country && c.title === defCoin.title));
+      if (!exists) catalog.push(defCoin);
+    });
+    populateFilters();
+    renderCatalog();
+    await saveToGitHub();
+    document.getElementById('status').textContent = '✅ Catalogo base unito e salvato!';
+  });
+
+  document.getElementById('aiFillBtn').addEventListener('click', async () => {
+    const apiKey = localStorage.getItem('gemini_api_key');
+    if (!apiKey) return alert('Inserisci prima la Gemini API Key in alto e premi Salva!');
+
+    const yearVal = document.getElementById('filterYear').value;
+    const countryVal = document.getElementById('filterCountry').value;
+
+    if (yearVal === 'all' && countryVal === 'all') {
+      alert('Seleziona prima almeno un Anno (es. 2024) o un Paese (es. Italia) dai filtri qui sopra!');
+      return;
+    }
+
+    const status = document.getElementById('status');
+    const btn = document.getElementById('aiFillBtn');
+    btn.disabled = true;
+    status.textContent = '⏳ Gemini sta recuperando tutte le emissioni ufficiali...';
+
+    let scopeDesc = '';
+    if (yearVal !== 'all' && countryVal !== 'all') {
+      scopeDesc = `emesse dal Paese "${countryVal}" nell'anno ${yearVal}`;
+    } else if (yearVal !== 'all') {
+      scopeDesc = `emesse da TUTTI i Paesi dell'area Euro nell'anno ${yearVal} (incluse eventuali emissioni comuni)`;
+    } else {
+      scopeDesc = `emesse dal Paese "${countryVal}" dal 2004 al 2026`;
+    }
+
+    const prompt = `Elenca TUTTE le monete da 2 euro commemorative ufficiali ${scopeDesc}.
+Usa i nomi dei Paesi in italiano (es. Italia, Francia, Germania, Spagna, Grecia, San Marino, Vaticano, Monaco, Andorra, Austria, Belgio, Cipro, Croazia, Estonia, Finlandia, Irlanda, Lettonia, Lituania, Lussemburgo, Malta, Paesi Bassi, Portogallo, Slovacchia, Slovenia, Emissione Comune).
+Rispondi SOLO con un array JSON puro senza markdown, così:
+[
+  {"year": 2024, "country": "Italia", "title": "Titolo ufficiale dell'evento in italiano"}
+]`;
+
+    try {
+      const response = await fetch(GEMINI_URL + apiKey, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }]
+        })
+      });
+
+      const data = await response.json();
+      if (data.error) throw new Error(data.error.message);
+
+      const rawText = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+      const list = JSON.parse(rawText);
+
+      if (!Array.isArray(list) || list.length === 0) {
+        status.textContent = 'ℹ️ Nessuna emissione trovata per questa combinazione.';
+        btn.disabled = false;
+        return;
+      }
+
+      let addedCount = 0;
+      list.forEach((item, idx) => {
+        const exists = catalog.some(c =>
+          c.year === item.year &&
+          c.country.toLowerCase() === item.country.toLowerCase() &&
+          c.title.toLowerCase().slice(0, 14) === item.title.toLowerCase().slice(0, 14)
+        );
+        if (!exists) {
+          const newId = item.year + '-' + item.country.slice(0, 3).toUpperCase() + '-' + Date.now() + '-' + idx;
+          catalog.push({ id: newId, year: item.year, country: item.country, title: item.title });
+          addedCount++;
+        }
+      });
+
+      populateFilters();
+      renderCatalog();
+      if (addedCount > 0) await saveToGitHub();
+      status.textContent = `✅ Trovate ${list.length} monete: aggiunte ${addedCount} nuove al catalogo!`;
+    } catch (err) {
+      status.textContent = '⚠️ Errore AI: ' + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   populateFilters();
   renderCatalog();
   loadFromGitHub();
 </script>
 </body>
 </html>
+
