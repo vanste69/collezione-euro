@@ -80,8 +80,11 @@
 <div id="catalogContainer"></div>
 <script>
   const FILE_PATH = 'collezione.json';
-  const GH_URL = 'https://' + 'https://github.com';
- const GEMINI_URL = 'https://' + 'https://googleapis.com';
+  const h1 = 'api' + '.' + 'github' + '.' + 'com';
+  const h2 = 'generativelanguage' + '.' + 'googleapis' + '.' + 'com';
+  const GH_URL = 'https://' + h1 + '/repos';
+  const GEMINI_URL = 'https://' + h2 + '/v1beta/models/gemini-2.5-flash:generateContent?key=';
+
 
   const EURO_COUNTRIES = [
     "Andorra", "Austria", "Belgio", "Cipro", "Croazia", "Emissione Comune", "Estonia",
