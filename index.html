@@ -34,7 +34,6 @@
   </style>
 </head>
 <body>
-
 <header>
   <h1>🪙 Collezione 2€ Commemorativi</h1>
   <div class="config-grid">
@@ -76,8 +75,8 @@
 
 <script>
   const FILE_PATH = 'collezione.json';
-  const GH_BASE = ['https:/', 'https://github.com', 'repos'].join('/');
-  const GEMINI_BASE = ['https:/', 'https://googleapis.com', 'v1beta', 'models', 'gemini-2.5-flash:generateContent?key='].join('/');
+  const GH_URL = 'https://github.com';
+  const GEMINI_URL = 'https://googleapis.com';
 
   const DEFAULT_CATALOG = [
     { id: "2004-GR-Olimpiadi", year: 2004, country: "Grecia", title: "Giochi Olimpici di Atene 2004" },
@@ -118,7 +117,6 @@
 
   function utf8ToB64(str) { return btoa(unescape(encodeURIComponent(str))); }
   function b64ToUtf8(str) { return decodeURIComponent(escape(atob(str))); }
-
   async function loadFromGitHub() {
     const repo = localStorage.getItem('gh_repo');
     const token = localStorage.getItem('gh_token');
@@ -127,7 +125,7 @@
 
     syncEl.textContent = '⏳ Caricamento dati da GitHub...';
     try {
-      const res = await fetch(GH_BASE + '/' + repo + '/contents/' + FILE_PATH, {
+      const res = await fetch(GH_URL + repo + '/contents/' + FILE_PATH, {
         headers: {
           Authorization: 'Bearer ' + token,
           Accept: 'application/vnd.github+json'
@@ -171,7 +169,7 @@
     if (fileSha) body.sha = fileSha;
 
     try {
-      const res = await fetch(GH_BASE + '/' + repo + '/contents/' + FILE_PATH, {
+      const res = await fetch(GH_URL + repo + '/contents/' + FILE_PATH, {
         method: 'PUT',
         headers: {
           Authorization: 'Bearer ' + token,
@@ -219,91 +217,108 @@
     const statusFilter = document.getElementById('filterStatus').value;
     const yearFilter = document.getElementById('filterYear').value;
 
-document.getElementById('ownedCount').textContent = ownedIds.length;
-document.getElementById('missingCount').textContent = Math.max(0, catalog.length - ownedIds.length);
-const filtered = catalog.filter(c => {
-const isOwned = ownedIds.includes(c.id);
-if (statusFilter === 'owned' && !isOwned) return false;
-if (statusFilter === 'missing' && isOwned) return false;
-if (yearFilter !== 'all' && c.year.toString() !== yearFilter) return false;
-return true;
-});
-const grouped = filtered.reduce((acc, c) => {
-acc[c.year] = acc[c.year] || [];
-acc[c.year].push(c);
-return acc;
-}, {});
-container.innerHTML = '';
-Object.keys(grouped).sort((a, b) => b - a).forEach(year => {
-const groupDiv = document.createElement('div');
-groupDiv.className = 'year-group';
-groupDiv.innerHTML = 'Anno ' + year + '';
-grouped[year].forEach(c => {
-const isOwned = ownedIds.includes(c.id);
-const card = document.createElement('div');
-card.className = 'coin-card ' + (isOwned ? 'owned' : '');
-card.innerHTML = '' + c.country + '' + c.title + '' +
-'' +
-(isOwned ? '✅ Ce l'ho' : '➕ Segna') + '';
-groupDiv.appendChild(card);
-});
-container.appendChild(groupDiv);
-});
-}
-async function handleImage(event) {
-const file = event.target.files[0];
-const apiKey = localStorage.getItem('gemini_api_key');
-if (!file) return;
-if (!apiKey) {
-alert('Inserisci prima la Gemini API Key in alto e premi Salva!');
-return;
-}
-const preview = document.getElementById('preview');
-const status = document.getElementById('status');
-preview.src = URL.createObjectURL(file);
-preview.style.display = 'block';
-status.textContent = '🔍 Analisi della moneta...';
-try {
-const base64Data = await new Promise((res, rej) => {
-const r = new FileReader();
-r.readAsDataURL(file);
-r.onload = () => res(r.result.split(',')[1]);
-r.onerror = rej;
-});
-const response = await fetch(GEMINI_BASE + apiKey, {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({
-contents: [{
-parts: [
-{ text: 'Identifica questa moneta da 2 euro commemorativa. Rispondi SOLO in JSON puro senza markdown: {"year": 2022, "country": "Italia", "title": "Titolo in italiano"} oppure {"error": "Non riconosciuta"}' },
-{ inline_data: { mime_type: file.type, data: base64Data } }
-]
-}]
-})
-});
-const data = await response.json();
-if (data.error) throw new Error(data.error.message);
-const rawText = data.candidates[0].content.parts[0].text.replace(/json|/g, '').trim();
-const result = JSON.parse(rawText);
-if (result.error) {
-status.textContent = '❌ ' + result.error;
-return;
-}
-let existing = catalog.find(c => c.year === result.year && c.country.toLowerCase() === result.country.toLowerCase() && c.title.toLowerCase().includes(result.title.toLowerCase().slice(0, 10)));
-let coinId = existing ? existing.id : result.year + '-' + result.country.slice(0,3).toUpperCase() + '-' + Date.now();
-if (!existing) {
-catalog.push({ id: coinId, year: result.year, country: result.country, title: result.title });
-populateYearFilter();
-}
-if (!ownedIds.includes(coinId)) ownedIds.push(coinId);
-status.textContent = '✅ Registrata: ' + result.country + ' (' + result.year + ') - ' + result.title;
-renderCatalog();
-await saveToGitHub();
-} catch (err) {
-status.textContent = '⚠️ Errore: ' + err.message;
-}
-}
-populateYearFilter();
-renderCatalog();
-loadFromGitHub();
+    document.getElementById('ownedCount').textContent = ownedIds.length;
+    document.getElementById('missingCount').textContent = Math.max(0, catalog.length - ownedIds.length);
+
+    const filtered = catalog.filter(c => {
+      const isOwned = ownedIds.includes(c.id);
+      if (statusFilter === 'owned' && !isOwned) return false;
+      if (statusFilter === 'missing' && isOwned) return false;
+      if (yearFilter !== 'all' && c.year.toString() !== yearFilter) return false;
+      return true;
+    });
+
+    const grouped = filtered.reduce((acc, c) => {
+      acc[c.year] = acc[c.year] || [];
+      acc[c.year].push(c);
+      return acc;
+    }, {});
+
+    container.innerHTML = '';
+    Object.keys(grouped).sort((a, b) => b - a).forEach(year => {
+      const groupDiv = document.createElement('div');
+      groupDiv.className = 'year-group';
+      groupDiv.innerHTML = '<div class="year-title">Anno ' + year + '</div>';
+      grouped[year].forEach(c => {
+        const isOwned = ownedIds.includes(c.id);
+        const card = document.createElement('div');
+        card.className = 'coin-card ' + (isOwned ? 'owned' : '');
+        card.innerHTML = '<div><div class="coin-country">' + c.country + '</div><div class="coin-title">' + c.title + '</div></div>' +
+          '<button type="button" class="' + (isOwned ? 'secondary' : '') + '" onclick="toggleOwned(\'' + c.id + '\')">' +
+          (isOwned ? '✅ Ce l\'ho' : '➕ Segna') + '</button>';
+        groupDiv.appendChild(card);
+      });
+      container.appendChild(groupDiv);
+    });
+  }
+
+  async function handleImage(event) {
+    const file = event.target.files[0];
+    const apiKey = localStorage.getItem('gemini_api_key');
+    if (!file) return;
+    if (!apiKey) {
+      alert('Inserisci prima la Gemini API Key in alto e premi Salva!');
+      return;
+    }
+
+    const preview = document.getElementById('preview');
+    const status = document.getElementById('status');
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = 'block';
+    status.textContent = '🔍 Analisi della moneta...';
+
+    try {
+      const base64Data = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.readAsDataURL(file);
+        r.onload = () => res(r.result.split(',')[1]);
+        r.onerror = rej;
+      });
+
+      const response = await fetch(GEMINI_URL + apiKey, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: 'Identifica questa moneta da 2 euro commemorativa. Rispondi SOLO in JSON puro senza markdown: {"year": 2022, "country": "Italia", "title": "Titolo in italiano"} oppure {"error": "Non riconosciuta"}' },
+              { inline_data: { mime_type: file.type, data: base64Data } }
+            ]
+          }]
+        })
+      });
+
+      const data = await response.json();
+      if (data.error) throw new Error(data.error.message);
+
+      const rawText = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+      const result = JSON.parse(rawText);
+
+      if (result.error) {
+        status.textContent = '❌ ' + result.error;
+        return;
+      }
+
+      let existing = catalog.find(c => c.year === result.year && c.country.toLowerCase() === result.country.toLowerCase() && c.title.toLowerCase().includes(result.title.toLowerCase().slice(0, 10)));
+      let coinId = existing ? existing.id : result.year + '-' + result.country.slice(0,3).toUpperCase() + '-' + Date.now();
+
+      if (!existing) {
+        catalog.push({ id: coinId, year: result.year, country: result.country, title: result.title });
+        populateYearFilter();
+      }
+      if (!ownedIds.includes(coinId)) ownedIds.push(coinId);
+
+      status.textContent = '✅ Registrata: ' + result.country + ' (' + result.year + ') - ' + result.title;
+      renderCatalog();
+      await saveToGitHub();
+    } catch (err) {
+      status.textContent = '⚠️ Errore: ' + err.message;
+    }
+  }
+
+  populateYearFilter();
+  renderCatalog();
+  loadFromGitHub();
+</script>
+</body>
+</html>
