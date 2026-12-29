@@ -1,0 +1,822 @@
+{
+  "catalog": [
+    {
+      "id": "2004-GR-Olimpiadi",
+      "year": 2004,
+      "country": "Grecia",
+      "title": "Giochi Olimpici di Atene 2004"
+    },
+    {
+      "id": "2004-FI-Allargamento",
+      "year": 2004,
+      "country": "Finlandia",
+      "title": "Allargamento Unione Europea a 10 nuovi Stati"
+    },
+    {
+      "id": "2004-LU-Monogramma",
+      "year": 2004,
+      "country": "Lussemburgo",
+      "title": "Effigie e monogramma del Granduca Henri"
+    },
+    {
+      "id": "2004-IT-WFP",
+      "year": 2004,
+      "country": "Italia",
+      "title": "5° decennio del World Food Programme"
+    },
+    {
+      "id": "2004-SM-Borghesi",
+      "year": 2004,
+      "country": "San Marino",
+      "title": "Bartolomeo Borghesi"
+    },
+    {
+      "id": "2004-VA-Stato",
+      "year": 2004,
+      "country": "Vaticano",
+      "title": "75° Anniversario fondazione Stato Città del Vaticano"
+    },
+    {
+      "id": "2005-LU-Adolphe",
+      "year": 2005,
+      "country": "Lussemburgo",
+      "title": "50° compleanno Granduca Henri e centenario morte Adolphe"
+    },
+    {
+      "id": "2005-BE-Unione",
+      "year": 2005,
+      "country": "Belgio",
+      "title": "Unione Economica Belgo-Lussemburghese"
+    },
+    {
+      "id": "2005-ES-Chisciotte",
+      "year": 2005,
+      "country": "Spagna",
+      "title": "4° centenario prima edizione Don Chisciotte"
+    },
+    {
+      "id": "2005-AT-Trattato",
+      "year": 2005,
+      "country": "Austria",
+      "title": "50° Anniversario Trattato di Stato austriaco"
+    },
+    {
+      "id": "2005-FI-ONU",
+      "year": 2005,
+      "country": "Finlandia",
+      "title": "60° Anniversario ONU e 50° adesione Finlandia"
+    },
+    {
+      "id": "2005-IT-Costituzione",
+      "year": 2005,
+      "country": "Italia",
+      "title": "1° Anniversario firma Costituzione Europea"
+    },
+    {
+      "id": "2005-SM-Galileo",
+      "year": 2005,
+      "country": "San Marino",
+      "title": "Anno Mondiale della Fisica - Galileo Galilei"
+    },
+    {
+      "id": "2005-VA-GMG",
+      "year": 2005,
+      "country": "Vaticano",
+      "title": "XX Giornata Mondiale della Gioventù a Colonia"
+    },
+    {
+      "id": "2006-IT-Torino",
+      "year": 2006,
+      "country": "Italia",
+      "title": "XX Giochi Olimpici Invernali Torino 2006"
+    },
+    {
+      "id": "2006-LU-Guillaume",
+      "year": 2006,
+      "country": "Lussemburgo",
+      "title": "25° compleanno Granduca ereditario Guillaume"
+    },
+    {
+      "id": "2006-DE-Holstentor",
+      "year": 2006,
+      "country": "Germania",
+      "title": "Schleswig-Holstein (Holstentor a Lubecca)"
+    },
+    {
+      "id": "2006-BE-Atomium",
+      "year": 2006,
+      "country": "Belgio",
+      "title": "Ristrutturazione dell'Atomium di Bruxelles"
+    },
+    {
+      "id": "2006-FI-Suffragio",
+      "year": 2006,
+      "country": "Finlandia",
+      "title": "Centenario del suffragio universale e paritario"
+    },
+    {
+      "id": "2006-SM-Colombo",
+      "year": 2006,
+      "country": "San Marino",
+      "title": "500° Anniversario scomparsa Cristoforo Colombo"
+    },
+    {
+      "id": "2006-VA-Guardia",
+      "year": 2006,
+      "country": "Vaticano",
+      "title": "5° Centenario Guardia Svizzera Pontificia"
+    },
+    {
+      "id": "2007-ALL-Trattati",
+      "year": 2007,
+      "country": "Emissione Comune",
+      "title": "50° Anniversario Trattati di Roma (tutti i 13 Paesi)"
+    },
+    {
+      "id": "2007-DE-Mecklenburg",
+      "year": 2007,
+      "country": "Germania",
+      "title": "Meclemburgo-Pomerania Anteriore (Castello di Schwerin)"
+    },
+    {
+      "id": "2007-LU-Palazzo",
+      "year": 2007,
+      "country": "Lussemburgo",
+      "title": "Palazzo Granducale"
+    },
+    {
+      "id": "2007-PT-Presidenza",
+      "year": 2007,
+      "country": "Portogallo",
+      "title": "Presidenza portoghese del Consiglio dell'UE"
+    },
+    {
+      "id": "2007-MC-GraceKelly",
+      "year": 2007,
+      "country": "Monaco",
+      "title": "25° Anniversario scomparsa Principessa Grace"
+    },
+    {
+      "id": "2007-SM-Garibaldi",
+      "year": 2007,
+      "country": "San Marino",
+      "title": "Bicentenario nascita Giuseppe Garibaldi"
+    },
+    {
+      "id": "2007-VA-Benedetto",
+      "year": 2007,
+      "country": "Vaticano",
+      "title": "80° compleanno di Papa Benedetto XVI"
+    },
+    {
+      "id": "2007-FI-Indipendenza",
+      "year": 2007,
+      "country": "Finlandia",
+      "title": "90° Anniversario indipendenza della Finlandia"
+    },
+    {
+      "id": "2008-DE-Amburgo",
+      "year": 2008,
+      "country": "Germania",
+      "title": "Amburgo (Chiesa di San Michele)"
+    },
+    {
+      "id": "2008-LU-Berg",
+      "year": 2008,
+      "country": "Lussemburgo",
+      "title": "Castello di Berg"
+    },
+    {
+      "id": "2008-SM-Dialogo",
+      "year": 2008,
+      "country": "San Marino",
+      "title": "Anno Europeo del Dialogo Interculturale"
+    },
+    {
+      "id": "2008-BE-DirittiUmani",
+      "year": 2008,
+      "country": "Belgio",
+      "title": "60° Anniversario Dichiarazione Universale Diritti Umani"
+    },
+    {
+      "id": "2008-SI-Trubar",
+      "year": 2008,
+      "country": "Slovenia",
+      "title": "500° Anniversario nascita Primož Trubar"
+    },
+    {
+      "id": "2008-FR-Presidenza",
+      "year": 2008,
+      "country": "Francia",
+      "title": "Presidenza francese del Consiglio dell'UE"
+    },
+    {
+      "id": "2008-PT-DirittiUmani",
+      "year": 2008,
+      "country": "Portogallo",
+      "title": "60° Anniversario Dichiarazione Universale Diritti Umani"
+    },
+    {
+      "id": "2008-VA-SanPaolo",
+      "year": 2008,
+      "country": "Vaticano",
+      "title": "Anno Paolino dedicato a San Paolo Apostolo"
+    },
+    {
+      "id": "2008-IT-DirittiUmani",
+      "year": 2008,
+      "country": "Italia",
+      "title": "60° Anniversario Dichiarazione Universale Diritti Umani"
+    },
+    {
+      "id": "2009-ALL-UEM",
+      "year": 2009,
+      "country": "Emissione Comune",
+      "title": "10° Anniversario Unione Economica e Monetaria (16 Paesi)"
+    },
+    {
+      "id": "2009-LU-Charlotte",
+      "year": 2009,
+      "country": "Lussemburgo",
+      "title": "90° Anniversario ascesa al trono Granduchessa Charlotte"
+    },
+    {
+      "id": "2009-DE-Saarland",
+      "year": 2009,
+      "country": "Germania",
+      "title": "Saarland (Ludwigskirche a Saarbrücken)"
+    },
+    {
+      "id": "2009-PT-Lusofonia",
+      "year": 2009,
+      "country": "Portogallo",
+      "title": "2i Giochi della Lusofonia a Lisbona"
+    },
+    {
+      "id": "2009-SM-Creativita",
+      "year": 2009,
+      "country": "San Marino",
+      "title": "Anno Europeo della Creatività e dell'Innovazione"
+    },
+    {
+      "id": "2009-BE-Braille",
+      "year": 2009,
+      "country": "Belgio",
+      "title": "Bicentenario nascita Louis Braille"
+    },
+    {
+      "id": "2009-IT-Braille",
+      "year": 2009,
+      "country": "Italia",
+      "title": "Bicentenario nascita Louis Braille"
+    },
+    {
+      "id": "2009-FI-Autonomia",
+      "year": 2009,
+      "country": "Finlandia",
+      "title": "200° Anniversario autonomia finlandese e Dieta di Porvoo"
+    },
+    {
+      "id": "2009-VA-Astronomia",
+      "year": 2009,
+      "country": "Vaticano",
+      "title": "Anno Internazionale dell'Astronomia"
+    },
+    {
+      "id": "2009-SK-Velluto",
+      "year": 2009,
+      "country": "Slovacchia",
+      "title": "20° Anniversario Rivoluzione di Velluto"
+    },
+    {
+      "id": "2010-LU-Stemma",
+      "year": 2010,
+      "country": "Lussemburgo",
+      "title": "Stemma del Granduca Henri"
+    },
+    {
+      "id": "2010-DE-Brema",
+      "year": 2010,
+      "country": "Germania",
+      "title": "Brema (Municipio e Statua di Rolando)"
+    },
+    {
+      "id": "2010-ES-Cordova",
+      "year": 2010,
+      "country": "Spagna",
+      "title": "Centro storico di Cordova"
+    },
+    {
+      "id": "2010-SI-OrtoBotanico",
+      "year": 2010,
+      "country": "Slovenia",
+      "title": "Bicentenario Orto Botanico di Lubiana"
+    },
+    {
+      "id": "2010-FR-Appello18Giugno",
+      "year": 2010,
+      "country": "Francia",
+      "title": "70° Anniversario Appello del 18 giugno di De Gaulle"
+    },
+    {
+      "id": "2010-BE-Presidenza",
+      "year": 2010,
+      "country": "Belgio",
+      "title": "Presidenza belga del Consiglio dell'UE"
+    },
+    {
+      "id": "2010-IT-Cavour",
+      "year": 2010,
+      "country": "Italia",
+      "title": "Bicentenario nascita Camillo Benso conte di Cavour"
+    },
+    {
+      "id": "2010-SM-Botticelli",
+      "year": 2010,
+      "country": "San Marino",
+      "title": "500° Anniversario scomparsa Sandro Botticelli"
+    },
+    {
+      "id": "2010-PT-Repubblica",
+      "year": 2010,
+      "country": "Portogallo",
+      "title": "Centenario della Repubblica Portoghese"
+    },
+    {
+      "id": "2010-VA-Sacerdotale",
+      "year": 2010,
+      "country": "Vaticano",
+      "title": "Anno Sacerdotale"
+    },
+    {
+      "id": "2010-GR-Maratona",
+      "year": 2010,
+      "country": "Grecia",
+      "title": "2500° Anniversario Battaglia di Maratona"
+    },
+    {
+      "id": "2010-FI-Marco",
+      "year": 2010,
+      "country": "Finlandia",
+      "title": "150° Anniversario decreto monetario finlandese"
+    },
+    {
+      "id": "2011-SK-Visegrad",
+      "year": 2011,
+      "country": "Slovacchia",
+      "title": "20° Anniversario Gruppo di Visegrád"
+    },
+    {
+      "id": "2011-NL-Erasmo",
+      "year": 2011,
+      "country": "Paesi Bassi",
+      "title": "500° Anniversario Elogio della Follia di Erasmo"
+    },
+    {
+      "id": "2011-DE-Renania",
+      "year": 2011,
+      "country": "Germania",
+      "title": "Renania Settentrionale-Vestfalia (Duomo di Colonia)"
+    },
+    {
+      "id": "2011-LU-Jean",
+      "year": 2011,
+      "country": "Lussemburgo",
+      "title": "50° Anniversario nomina Granduca Jean"
+    },
+    {
+      "id": "2011-ES-Alhambra",
+      "year": 2011,
+      "country": "Spagna",
+      "title": "Patio de los Leones dell'Alhambra di Granada"
+    },
+    {
+      "id": "2011-SI-Rozman",
+      "year": 2011,
+      "country": "Slovenia",
+      "title": "Centenario nascita Franc Rozman"
+    },
+    {
+      "id": "2011-IT-Unita",
+      "year": 2011,
+      "country": "Italia",
+      "title": "150° Anniversario Unità d'Italia"
+    },
+    {
+      "id": "2011-BE-Donne",
+      "year": 2011,
+      "country": "Belgio",
+      "title": "Centenario Giornata Internazionale della Donna"
+    },
+    {
+      "id": "2011-SM-Vasari",
+      "year": 2011,
+      "country": "San Marino",
+      "title": "500° Anniversario nascita Giorgio Vasari"
+    },
+    {
+      "id": "2011-FR-Musica",
+      "year": 2011,
+      "country": "Francia",
+      "title": "30° Anniversario Festa della Musica"
+    },
+    {
+      "id": "2011-GR-SpecialOlympics",
+      "year": 2011,
+      "country": "Grecia",
+      "title": "Giochi Mondiali Special Olympics Atene 2011"
+    },
+    {
+      "id": "2011-MC-Matrimonio",
+      "year": 2011,
+      "country": "Monaco",
+      "title": "Matrimonio Principe Alberto II e Charlene Wittstock"
+    },
+    {
+      "id": "2011-PT-Pinto",
+      "year": 2011,
+      "country": "Portogallo",
+      "title": "500° Anniversario nascita Fernão Mendes Pinto"
+    },
+    {
+      "id": "2011-FI-Banca",
+      "year": 2011,
+      "country": "Finlandia",
+      "title": "Bicentenario Banca di Finlandia"
+    },
+    {
+      "id": "2011-MT-Elezioni",
+      "year": 2011,
+      "country": "Malta",
+      "title": "Prime elezioni dei rappresentanti 1849"
+    },
+    {
+      "id": "2011-VA-GMGMadrid",
+      "year": 2011,
+      "country": "Vaticano",
+      "title": "XXVI Giornata Mondiale della Gioventù a Madrid"
+    },
+    {
+      "id": "2012-ALL-Euro",
+      "year": 2012,
+      "country": "Emissione Comune",
+      "title": "10 anni banconote e monete in Euro (17 Paesi)"
+    },
+    {
+      "id": "2012-DE-Baviera",
+      "year": 2012,
+      "country": "Germania",
+      "title": "Baviera (Castello di Neuschwanstein)"
+    },
+    {
+      "id": "2012-LU-GuillaumeIV",
+      "year": 2012,
+      "country": "Lussemburgo",
+      "title": "Centenario morte Granduca Guillaume IV"
+    },
+    {
+      "id": "2012-ES-Burgos",
+      "year": 2012,
+      "country": "Spagna",
+      "title": "Cattedrale di Burgos"
+    },
+    {
+      "id": "2012-IT-Pascoli",
+      "year": 2012,
+      "country": "Italia",
+      "title": "Centenario scomparsa Giovanni Pascoli"
+    },
+    {
+      "id": "2012-BE-Elisabetta",
+      "year": 2012,
+      "country": "Belgio",
+      "title": "75° Anniversario Concorso Regina Elisabetta"
+    },
+    {
+      "id": "2012-PT-Guimaraes",
+      "year": 2012,
+      "country": "Portogallo",
+      "title": "Guimarães Capitale Europea della Cultura 2012"
+    },
+    {
+      "id": "2012-FR-AbbePierre",
+      "year": 2012,
+      "country": "Francia",
+      "title": "Centenario nascita Abbé Pierre"
+    },
+    {
+      "id": "2012-MC-Lucien",
+      "year": 2012,
+      "country": "Monaco",
+      "title": "500° Anniversario sovranità di Monaco (Lucien I)"
+    },
+    {
+      "id": "2012-MT-Maggioranza",
+      "year": 2012,
+      "country": "Malta",
+      "title": "Rappresentanza maggioritaria 1887"
+    },
+    {
+      "id": "2012-FI-Schjerfbeck",
+      "year": 2012,
+      "country": "Finlandia",
+      "title": "150° Anniversario nascita Helene Schjerfbeck"
+    },
+    {
+      "id": "2012-VA-Famiglie",
+      "year": 2012,
+      "country": "Vaticano",
+      "title": "VII Incontro Mondiale delle Famiglie a Milano"
+    },
+    {
+      "id": "2012-LU-Matrimonio",
+      "year": 2012,
+      "country": "Lussemburgo",
+      "title": "Matrimonio Granduca ereditario Guillaume e Stéphanie"
+    },
+    {
+      "id": "2013-FR-Eliseo",
+      "year": 2013,
+      "country": "Francia",
+      "title": "50° Anniversario Trattato dell'Eliseo"
+    },
+    {
+      "id": "2013-DE-Eliseo",
+      "year": 2013,
+      "country": "Germania",
+      "title": "50° Anniversario Trattato dell'Eliseo"
+    },
+    {
+      "id": "2013-DE-Baden",
+      "year": 2013,
+      "country": "Germania",
+      "title": "Baden-Württemberg (Monastero di Maulbronn)"
+    },
+    {
+      "id": "2013-SI-Postumia",
+      "year": 2013,
+      "country": "Slovenia",
+      "title": "800° Anniversario scoperta Grotte di Postumia"
+    },
+    {
+      "id": "2013-NL-Annuncio",
+      "year": 2013,
+      "country": "Paesi Bassi",
+      "title": "Annuncio abdicazione Regina Beatrice"
+    },
+    {
+      "id": "2013-ES-Escorial",
+      "year": 2013,
+      "country": "Spagna",
+      "title": "Monastero di San Lorenzo de El Escorial"
+    },
+    {
+      "id": "2013-IT-Verdi",
+      "year": 2013,
+      "country": "Italia",
+      "title": "Bicentenario nascita Giuseppe Verdi"
+    },
+    {
+      "id": "2013-VA-SedeVacante",
+      "year": 2013,
+      "country": "Vaticano",
+      "title": "Sede Vacante MMXIII"
+    },
+    {
+      "id": "2013-IT-Boccaccio",
+      "year": 2013,
+      "country": "Italia",
+      "title": "700° Anniversario nascita Giovanni Boccaccio"
+    },
+    {
+      "id": "2014-IT-Carabinieri",
+      "year": 2014,
+      "country": "Italia",
+      "title": "Bicentenario fondazione Arma dei Carabinieri"
+    },
+    {
+      "id": "2014-IT-Galileo",
+      "year": 2014,
+      "country": "Italia",
+      "title": "450° Anniversario nascita Galileo Galilei"
+    },
+    {
+      "id": "2014-FR-Dday",
+      "year": 2014,
+      "country": "Francia",
+      "title": "70° Anniversario Sbarco in Normandia (D-Day)"
+    },
+    {
+      "id": "2014-ES-Gaudi",
+      "year": 2014,
+      "country": "Spagna",
+      "title": "Opere di Antoni Gaudí (Parco Güell)"
+    },
+    {
+      "id": "2014-ES-FilippoVI",
+      "year": 2014,
+      "country": "Spagna",
+      "title": "Proclamazione di Re Filippo VI"
+    },
+    {
+      "id": "2015-ALL-Bandiera",
+      "year": 2015,
+      "country": "Emissione Comune",
+      "title": "30° Anniversario Bandiera Europea (19 Paesi)"
+    },
+    {
+      "id": "2015-DE-Riunificazione",
+      "year": 2015,
+      "country": "Germania",
+      "title": "25° Anniversario Riunificazione Tedesca"
+    },
+    {
+      "id": "2015-IT-Expo",
+      "year": 2015,
+      "country": "Italia",
+      "title": "EXPO Milano 2015"
+    },
+    {
+      "id": "2015-IT-Dante",
+      "year": 2015,
+      "country": "Italia",
+      "title": "750° Anniversario nascita Dante Alighieri"
+    },
+    {
+      "id": "2016-FR-Euro2016",
+      "year": 2016,
+      "country": "Francia",
+      "title": "Campionati Europei di Calcio UEFA Euro 2016"
+    },
+    {
+      "id": "2016-IE-RivoltaPasqua",
+      "year": 2016,
+      "country": "Irlanda",
+      "title": "Centenario della Rivolta di Pasqua del 1916"
+    },
+    {
+      "id": "2016-IT-Donatello",
+      "year": 2016,
+      "country": "Italia",
+      "title": "550° Anniversario scomparsa Donatello"
+    },
+    {
+      "id": "2016-IT-Plauto",
+      "year": 2016,
+      "country": "Italia",
+      "title": "2200° Anniversario scomparsa Tito Maccio Plauto"
+    },
+    {
+      "id": "2017-IT-SanMarco",
+      "year": 2017,
+      "country": "Italia",
+      "title": "400° Anniversario completamento Basilica di San Marco"
+    },
+    {
+      "id": "2017-IT-TitoLivio",
+      "year": 2017,
+      "country": "Italia",
+      "title": "Bimillenario scomparsa Tito Livio"
+    },
+    {
+      "id": "2017-CY-Pafo",
+      "year": 2017,
+      "country": "Cipro",
+      "title": "Pafo Capitale Europea della Cultura 2017"
+    },
+    {
+      "id": "2018-IT-Costituzione",
+      "year": 2018,
+      "country": "Italia",
+      "title": "70° Anniversario Costituzione Italiana"
+    },
+    {
+      "id": "2018-IT-Salute",
+      "year": 2018,
+      "country": "Italia",
+      "title": "60° Anniversario Ministero della Salute"
+    },
+    {
+      "id": "2018-FR-Veil",
+      "year": 2018,
+      "country": "Francia",
+      "title": "Simone Veil"
+    },
+    {
+      "id": "2019-IT-Leonardo",
+      "year": 2019,
+      "country": "Italia",
+      "title": "500° Anniversario scomparsa Leonardo da Vinci"
+    },
+    {
+      "id": "2019-FR-Asterix",
+      "year": 2019,
+      "country": "Francia",
+      "title": "60° Anniversario nascita di Asterix"
+    },
+    {
+      "id": "2020-IT-VigiliFuoco",
+      "year": 2020,
+      "country": "Italia",
+      "title": "80° Anniversario Corpo Nazionale Vigili del Fuoco"
+    },
+    {
+      "id": "2020-IT-Montessori",
+      "year": 2020,
+      "country": "Italia",
+      "title": "150° Anniversario nascita Maria Montessori"
+    },
+    {
+      "id": "2021-IT-Roma",
+      "year": 2021,
+      "country": "Italia",
+      "title": "150° Anniversario Roma Capitale"
+    },
+    {
+      "id": "2021-IT-Sanita",
+      "year": 2021,
+      "country": "Italia",
+      "title": "Professioni sanitarie (Grazie)"
+    },
+    {
+      "id": "2022-ALL-Erasmus",
+      "year": 2022,
+      "country": "Emissione Comune",
+      "title": "35° Anniversario Programma Erasmus (19 Paesi)"
+    },
+    {
+      "id": "2022-IT-Polizia",
+      "year": 2022,
+      "country": "Italia",
+      "title": "170° Anniversario Polizia di Stato"
+    },
+    {
+      "id": "2022-IT-FalconeBorsellino",
+      "year": 2022,
+      "country": "Italia",
+      "title": "30° Anniversario scomparsa Falcone e Borsellino"
+    },
+    {
+      "id": "2023-IT-Aeronautica",
+      "year": 2023,
+      "country": "Italia",
+      "title": "Centenario Aeronautica Militare"
+    },
+    {
+      "id": "2023-IT-Manzoni",
+      "year": 2023,
+      "country": "Italia",
+      "title": "150° Anniversario scomparsa Alessandro Manzoni"
+    },
+    {
+      "id": "2023-HR-Euro",
+      "year": 2023,
+      "country": "Croazia",
+      "title": "Introduzione dell'Euro in Croazia"
+    },
+    {
+      "id": "2024-IT-GuardiaFinanza",
+      "year": 2024,
+      "country": "Italia",
+      "title": "250° Anniversario Guardia di Finanza"
+    },
+    {
+      "id": "2024-IT-RitaLeviMontalcini",
+      "year": 2024,
+      "country": "Italia",
+      "title": "Rita Levi-Montalcini"
+    },
+    {
+      "id": "2024-FR-OlimpiadiParigi",
+      "year": 2024,
+      "country": "Francia",
+      "title": "Giochi Olimpici e Paralimpici Parigi 2024"
+    },
+    {
+      "id": "2025-IT-Giubileo",
+      "year": 2025,
+      "country": "Italia",
+      "title": "Giubileo 2025"
+    },
+    {
+      "id": "2025-IT-Vespucci",
+      "year": 2025,
+      "country": "Italia",
+      "title": "Tour Mondiale Nave Amerigo Vespucci 2023-2025"
+    },
+    {
+      "id": "2026-IT-MilanoCortina",
+      "year": 2026,
+      "country": "Italia",
+      "title": "XXV Giochi Olimpici Invernali Milano Cortina 2026"
+    },
+    {
+      "id": "2026-IT-SanFrancesco",
+      "year": 2026,
+      "country": "Italia",
+      "title": "800° Anniversario scomparsa San Francesco d'Assisi"
+    }
+  ],
+  "ownedIds": [],
+  "updatedAt": "2026-12-29T15:38:06.346Z"
+}
