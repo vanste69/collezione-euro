@@ -45,7 +45,12 @@
       <input type="text" id="ghRepo" placeholder="Repo GitHub (es. utente/collezione-euro)">
       <input type="password" id="ghToken" placeholder="GitHub Personal Access Token">
       <button type="button" id="saveBtn">💾 Salva e Sincronizza</button>
-      <button type="button" id="shareConfigBtn" class="secondary" style="grid-column: 1 / -1;">🔗 Copia Link Magico (per altri dispositivi)</button>
+      <button type="button" id="qrBtn" style="grid-column: 1 / -1; background: #0d9488;">📱 Mostra QR Code per sincronizzare il Telefono</button>
+<div id="qrContainer" style="grid-column: 1 / -1; text-align: center; display: none; padding: 12px; background: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb;">
+  <p style="margin: 0 0 8px 0; font-size: 0.9rem; font-weight: 600;">Inquadra questo QR con la fotocamera del telefono:</p>
+  <img id="qrImg" alt="QR Code Configurazione" style="width: 220px; height: 220px; border-radius: 8px;">
+</div>
+
     </div>
   </details>
   <div id="syncStatus">Inserisci i dati sopra per sincronizzare con GitHub.</div>
@@ -262,15 +267,20 @@
   document.getElementById('ghRepo').value = localStorage.getItem('gh_repo') || '';
   document.getElementById('ghToken').value = localStorage.getItem('gh_token') || '';
 
-  document.getElementById('shareConfigBtn').addEventListener('click', () => {
+  document.getElementById('qrBtn').addEventListener('click', () => {
     const k = localStorage.getItem('gemini_api_key') || '';
     const r = localStorage.getItem('gh_repo') || '';
     const t = localStorage.getItem('gh_token') || '';
-    if (!k || !r || !t) return alert('Inserisci e salva prima tutte e 3 le chiavi!');
-    const magicUrl = window.location.origin + window.location.pathname + '#k=' + encodeURIComponent(k) + '&r=' + encodeURIComponent(r) + '&t=' + encodeURIComponent(t);
-    navigator.clipboard.writeText(magicUrl).then(() => {
-      alert('✅ Link Magico copiato! Invialo a te stesso (es. su WhatsApp): aprendolo su un altro dispositivo avrai già chiavi e collezione sincronizzate.');
-    });
+    if (!k || !r || !t) return alert('Inserisci e salva prima tutte e 3 le chiavi sul PC!');
+
+    const magicUrl = window.location.origin + window.location.pathname +
+      '#k=' + encodeURIComponent(k) + '&r=' + encodeURIComponent(r) + '&t=' + encodeURIComponent(t);
+
+    const qrApi = 'https://' + ['api', 'qrserver', 'com'].join('.') + '/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(magicUrl);
+    document.getElementById('qrImg').src = qrApi;
+    document.getElementById('qrContainer').style.display = 'block';
+  });
+
   });
 
 
