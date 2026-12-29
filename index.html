@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collezione 2 Euro Commemorativi (GitHub Sync)</title>
+  <style>
+    :root {
+      --primary: #1a56db; --bg: #f3f4f6; --card: #ffffff; --text: #111827;
+      --muted: #6b7280; --owned: #d1fae5; --owned-border: #10b981; --missing-border: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: auto; background: var(--bg); color: var(--text); padding: 16px; max-width: 800px; }
+    header, .scan-section, .stats { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 16px; }
+    h1 { margin: 0 0 12px 0; font-size: 1.4rem; }
+    .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    @media (max-width: 600px) { .config-grid { grid-template-columns: 1fr; } }
+    input[type="password"], input[type="text"], select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; }
+    button { background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #4b5563; }
+    .scan-section { text-align: center; }
+    .upload-btn { display: inline-block; background: #059669; color: white; padding: 14px 24px; border-radius: 10px; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+    input[type="file"] { display: none; }
+    #preview { max-width: 180px; max-height: 180px; border-radius: 50%; margin: 12px auto; display: none; border: 3px solid var(--primary); object-fit: cover; }
+    #status, #syncStatus { margin-top: 8px; font-size: 0.9rem; font-weight: 500; color: var(--primary); }
+    .stats { display: flex; justify-content: space-between; font-weight: 600; }
+    .filters { display: flex; gap: 8px; margin-bottom: 16px; }
+    .year-group { margin-bottom: 20px; }
+    .year-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 2px solid #d1d5db; }
+    .coin-card { background: var(--card); padding: 12px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--missing-border); }
+    .coin-card.owned { background: var(--owned); border-left-color: var(--owned-border); }
+    .coin-country { font-weight: bold; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; }
+    .coin-title { font-weight: 600; margin: 2px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🪙 Collezione 2€ Commemorativi</h1>
+  <div class="config-grid">
+    <input type="password" id="apiKey" placeholder="Gemini API Key">
+    <input type="text" id="ghRepo" placeholder="Repo GitHub (es. utente/collezione-euro)">
+    <input type="password" id="ghToken" placeholder="GitHub Personal Access Token">
+    <button onclick="saveAndSync()">💾 Salva e Sincronizza</button>
+  </div>
+  <div id="syncStatus">Inserisci i dati sopra per sincronizzare con GitHub.</div>
+</header>
+
+<div class="scan-section">
+  <label class="upload-btn">
+    📸 Scatta o Carica Foto Moneta
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" onchange="handleImage(event)">
+  </label>
+  <br>
+  <img id="preview" alt="Anteprima moneta">
+  <div id="status"></div>
+</div>
+
+<div class="stats">
+  <span>Possedute: <span id="ownedCount">0</span></span>
+  <span>Mancanti: <span id="missingCount">0</span></span>
+</div>
+
+<div class="filters">
+  <select id="filterStatus" onchange="renderCatalog()">
+    <option value="all">Tutte le monete</option>
+    <option value="missing">Solo quelle che mi mancano</option>
+    <option value="owned">Solo quelle che ho</option>
+  </select>
+  <select id="filterYear" onchange="renderCatalog()">
+    <option value="all">Tutti gli anni</option>
+  </select>
+</div>
+
+<div id="catalogContainer"></div>
+
+<script>
+  const FILE_PATH = 'collezione.json';
+  const DEFAULT_CATALOG = [
+    { id: "2004-GR-Olimpiadi", year: 2004, country: "Grecia", title: "Giochi Olimpici di Atene 2004" },
+    { id: "2004-IT-WFP", year: 2004, country: "Italia", title: "World Food Programme" },
+    { id: "2007-ALL-Trattati", year: 2007, country: "Emissione Comune", title: "50° Anniversario Trattati di Roma" },
+    { id: "2022-IT-FalconeBorsellino", year: 2022, country: "Italia", title: "30° Anniversario Falcone e Borsellino" },
+    { id: "2023-IT-Aeronautica", year: 2023, country: "Italia", title: "Centenario Aeronautica Militare" },
+    { id: "2024-IT-GuardiaFinanza", year: 2024, country: "Italia", title: "250° Anniversario Guardia di Finanza" }
+  ];
+
+  let catalog = JSON.parse(localStorage.getItem('euro_catalog')) || DEFAULT_CATALOG;
+  let ownedIds = JSON.parse(localStorage.getItem('euro_owned')) || [];
+  let fileSha = null;
+
+  document.getElementById('apiKey').value = localStorage.getItem('gemini_api_key') || '';
+  document.getElementById('ghRepo').value = localStorage.getItem('gh_repo') || '';
+  document.getElementById('ghToken').value = localStorage.getItem('gh_token') || '';
+
+  async function saveAndSync() {
+    localStorage.setItem('gemini_api_key', document.getElementById('apiKey').value.trim());
+    localStorage.setItem('gh_repo', document.getElementById('ghRepo').value.trim());
+    localStorage.setItem('gh_token', document.getElementById('ghToken').value.trim());
+    await loadFromGitHub();
+  }
+
+  // Codifica/Decodifica UTF-8 sicura per Base64 (gestisce accenti italiani)
+  function utf8ToB64(str) { return btoa(unescape(encodeURIComponent(str))); }
+  function b64ToUtf8(str) { return decodeURIComponent(escape(atob(str))); }
+
+  async function loadFromGitHub() {
+    const repo = localStorage.getItem('gh_repo');
+    const token = localStorage.getItem('gh_token');
+    const syncEl = document.getElementById('syncStatus');
+    if (!repo || !token) return;
+
+    syncEl.textContent = '⏳ Caricamento dati da GitHub...';
+    try {
+      const res = await fetch(`https://github.com{repo}/contents/${FILE_PATH}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+      });
+
+      if (res.status === 200) {
+        const data = await res.json();
+        fileSha = data.sha;
+        const parsed = JSON.parse(b64ToUtf8(data.content.replace(/\n/g, '')));
+        if (parsed.catalog) catalog = parsed.catalog;
+        if (parsed.ownedIds) ownedIds = parsed.ownedIds;
+        saveLocal();
+        populateYearFilter();
+        renderCatalog();
+        syncEl.textContent = '✅ Sincronizzato con GitHub';
+      } else if (res.status === 404) {
+        // Il file non esiste ancora: creiamolo con i dati attuali
+        await saveToGitHub();
+      } else {
+        syncEl.textContent = '❌ Errore autenticazione GitHub (controlla Repo e Token)';
+      }
+    } catch (e) {
+      console.error(e);
+      syncEl.textContent = '❌ Errore di rete durante la lettura da GitHub';
+    }
+  }
+
+  async function saveToGitHub() {
+    saveLocal();
+    const repo = localStorage.getItem('gh_repo');
+    const token = localStorage.getItem('gh_token');
+    const syncEl = document.getElementById('syncStatus');
+    if (!repo || !token) return;
+
+    syncEl.textContent = '⏳ Salvataggio su GitHub...';
+    const contentObj = { catalog, ownedIds, updatedAt: new Date().toISOString() };
+    const body = {
+      message: 'Aggiornamento collezione 2 euro',
+      content: utf8ToB64(JSON.stringify(contentObj, null, 2))
+    };
+    if (fileSha) body.sha = fileSha;
+
+    try {
+      const res = await fetch(`https://github.com{repo}/contents/${FILE_PATH}`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (data.content && data.content.sha) {
+        fileSha = data.content.sha;
+        syncEl.textContent = `✅ Salvato su GitHub (${new Date().toLocaleTimeString()})`;
+      } else {
+        syncEl.textContent = '❌ Errore salvataggio su GitHub';
+      }
+    } catch (e) {
+      console.error(e);
+      syncEl.textContent = '❌ Errore di rete durante il salvataggio';
+    }
+  }
+
+  function saveLocal() {
+    localStorage.setItem('euro_catalog', JSON.stringify(catalog));
+    localStorage.setItem('euro_owned', JSON.stringify(ownedIds));
+  }
+
+  function populateYearFilter() {
+    const years = [...new Set(catalog.map(c => c.year))].sort((a, b) => b - a);
+    const select = document.getElementById('filterYear');
+    select.innerHTML = '<option value="all">Tutti gli anni</option>';
+    years.forEach(y => {
+      const opt = document.createElement('option');
+      opt.value = y; opt.textContent = y;
+      select.appendChild(opt);
+    });
+  }
+
+  async function toggleOwned(id) {
+    ownedIds = ownedIds.includes(id) ? ownedIds.filter(i => i !== id) : [...ownedIds, id];
+    renderCatalog();
+    await saveToGitHub();
+  }
+
+  function renderCatalog() {
+    const container = document.getElementById('catalogContainer');
+    const statusFilter = document.getElementById('filterStatus').value;
+    const yearFilter = document.getElementById('filterYear').value;
+
+    document.getElementById('ownedCount').textContent = ownedIds.length;
+    document.getElementById('missingCount').textContent = Math.max(0, catalog.length - ownedIds.length);
+
+    const filtered = catalog.filter(c => {
+      const isOwned = ownedIds.includes(c.id);
+      if (statusFilter === 'owned' && !isOwned) return false;
+      if (statusFilter === 'missing' && isOwned) return false;
+      if (yearFilter !== 'all' && c.year.toString() !== yearFilter) return false;
+      return true;
+    });
+
+    const grouped = filtered.reduce((acc, c) => { (acc[c.year] = acc[c.year] || []).push(c); return acc; }, {});
+    container.innerHTML = '';
+Object.keys(grouped).sort((a, b) => b - a).forEach(year => {
+const groupDiv = document.createElement('div');
+groupDiv.className = 'year-group';
+groupDiv.innerHTML = <div class="year-title">Anno ${year}</div>;
+grouped[year].forEach(c => {
+const isOwned = ownedIds.includes(c.id);
+const card = document.createElement('div');
+card.className = coin-card ${isOwned ? 'owned' : ''};
+card.innerHTML = <div><div class="coin-country">${c.country}</div><div class="coin-title">${c.title}</div></div> <button class="${isOwned ? 'secondary' : ''}" onclick="toggleOwned('${c.id}')">${isOwned ? '✅ Ce l\'ho' : '➕ Segna'}</button>;
+groupDiv.appendChild(card);
+});
+container.appendChild(groupDiv);
+});
+}
+async function handleImage(event) {
+const file = event.target.files[0];
+const apiKey = localStorage.getItem('gemini_api_key');
+if (!file || !apiKey) return alert('Seleziona una foto e inserisci la Gemini API Key.');
+const preview = document.getElementById('preview');
+const status = document.getElementById('status');
+preview.src = URL.createObjectURL(file);
+preview.style.display = 'block';
+status.textContent = '🔍 Analisi della moneta...';
+try {
+const base64Data = await new Promise((res, rej) => {
+const r = new FileReader(); r.readAsDataURL(file);
+r.onload = () => res(r.result.split(',')[1]); r.onerror = rej;
+});
+const response = await fetch(https://googleapis.com{apiKey}, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+contents: [{ parts: [
+{ text: 'Identifica questa moneta da 2 euro commemorativa. Rispondi SOLO in JSON puro: {"year": 2022, "country": "Italia", "title": "Titolo in italiano"} oppure {"error": "Non riconosciuta"}' },
+{ inline_data: { mime_type: file.type, data: base64Data } }
+]}]
+})
+});
+const data = await response.json();
+const result = JSON.parse(data.candidates[0].content.parts[0].text.replace(/json|/g, '').trim());
+if (result.error) return status.textContent = '❌ ' + result.error;
+let existing = catalog.find(c => c.year === result.year && c.country.toLowerCase() === result.country.toLowerCase() && c.title.toLowerCase().includes(result.title.toLowerCase().slice(0, 10)));
+let coinId = existing ? existing.id : ${result.year}-${result.country.slice(0,3).toUpperCase()}-${Date.now()};
+if (!existing) {
+catalog.push({ id: coinId, year: result.year, country: result.country, title: result.title });
+populateYearFilter();
+}
+if (!ownedIds.includes(coinId)) ownedIds.push(coinId);
+status.textContent = ✅ Registrata: ${result.country} (${result.year}) - ${result.title};
+renderCatalog();
+await saveToGitHub();
+} catch (err) {
+console.error(err);
+status.textContent = '⚠️ Errore durante il riconoscimento.';
+}
+}
+populateYearFilter();
+renderCatalog();
+loadFromGitHub();
