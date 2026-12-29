@@ -39,7 +39,7 @@
 <header>
   <h1>🪙 Collezione 2€ Commemorativi (2004–2026)</h1>
   <div class="config-grid">
-    <input type="password" id="apiKey" placeholder="Gemini API Key (AIzaSy...)">
+    <input type="password" id="apiKey" placeholder=" API Key (AIzaSy...)">
     <input type="text" id="ghRepo" placeholder="Repo GitHub (es. utente/collezione-euro)">
     <input type="password" id="ghToken" placeholder="GitHub Personal Access Token">
     <button type="button" id="saveBtn">💾 Salva e Sincronizza</button>
@@ -79,6 +79,9 @@
   <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
   <button type="button" id="aiFillBtn" style="flex: 2; background: #7c3aed;">✨ Scarica elenco ufficiale Anno/Paese con AI</button>
   <button type="button" id="resetCatBtn" class="secondary" style="flex: 1;">🔄 Ripristina Base</button>
+</div>
+<div style="margin-bottom: 16px;">
+  <button type="button" id="aiAllYearsBtn" style="width: 100%; background: #d97706;">🚀 Scarica TUTTO il catalogo (2004 → 2026) automaticamente</button>
 </div>
 
 
@@ -579,6 +582,69 @@ Rispondi SOLO con un array JSON puro senza markdown, così:
       btn.disabled = false;
     }
   });
+    document.getElementById('aiAllYearsBtn').addEventListener('click', async () => {
+    const apiKey = localStorage.getItem('gemini_api_key');
+    if (!apiKey) return alert('Inserisci prima la Gemini API Key in alto e premi Salva!');
+    if (!confirm('L\'app scaricherà automaticamente tutte le monete dal 2004 al 2026 (ci vorranno circa 1-2 minuti). Tieni aperta la pagina fino alla fine. Vuoi iniziare?')) return;
+
+    const status = document.getElementById('status');
+    const btn = document.getElementById('aiAllYearsBtn');
+    btn.disabled = true;
+    let totalAdded = 0;
+
+    for (let y = 2004; y <= 2026; y++) {
+      status.textContent = `⏳ Scaricamento anno ${y} di 2026 in corso... (aggiunte finora: ${totalAdded})`;
+      const prompt = `Elenca TUTTE le monete da 2 euro commemorative ufficiali emesse da TUTTI i Paesi dell'area Euro nell'anno ${y} (incluse eventuali emissioni comuni).
+Usa i nomi dei Paesi in italiano (es. Italia, Francia, Germania, Spagna, Grecia, San Marino, Vaticano, Monaco, Andorra, Austria, Belgio, Cipro, Croazia, Estonia, Finlandia, Irlanda, Lettonia, Lituania, Lussemburgo, Malta, Paesi Bassi, Portogallo, Slovacchia, Slovenia, Emissione Comune).
+Rispondi SOLO con un array JSON puro senza markdown:
+[{"year": ${y}, "country": "Italia", "title": "Titolo ufficiale in italiano"}]`;
+
+      try {
+        const response = await fetch(GEMINI_URL + apiKey, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await response.json();
+        if (data.error) {
+          status.textContent = `⚠️ Pausa per limite API sull'anno ${y}, attendo 15 secondi...`;
+          await new Promise(r => setTimeout(r, 15000));
+          y--;
+          continue;
+        }
+
+        const rawText = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+        const list = JSON.parse(rawText);
+
+        if (Array.isArray(list)) {
+          list.forEach((item, idx) => {
+            const exists = catalog.some(c =>
+              c.year === item.year &&
+              c.country.toLowerCase() === item.country.toLowerCase() &&
+              c.title.toLowerCase().slice(0, 14) === item.title.toLowerCase().slice(0, 14)
+            );
+            if (!exists) {
+              const newId = item.year + '-' + item.country.slice(0, 3).toUpperCase() + '-' + Date.now() + '-' + idx;
+              catalog.push({ id: newId, year: item.year, country: item.country, title: item.title });
+              totalAdded++;
+            }
+          });
+          populateFilters();
+          renderCatalog();
+        }
+        // Pausa di 4 secondi tra un anno e l'altro per rispettare il piano gratuito
+        await new Promise(r => setTimeout(r, 4000));
+      } catch (err) {
+        console.error('Errore anno ' + y, err);
+      }
+    }
+
+    status.textContent = '💾 Salvataggio catalogo completo su GitHub...';
+    await saveToGitHub();
+    status.textContent = `🎉 Completato! Aggiunte ${totalAdded} nuove monete. Catalogo totale: ${catalog.length} monete.`;
+    btn.disabled = false;
+  });
+
 
   populateFilters();
   renderCatalog();
