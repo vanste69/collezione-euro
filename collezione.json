@@ -959,8 +959,1760 @@
       "year": 2025,
       "country": "Emissione Comune",
       "title": "35° anniversario della caduta del Muro di Berlino"
+    },
+    {
+      "id": "2004-ITA-1798559929684-2",
+      "year": 2004,
+      "country": "Italia",
+      "title": "Programma alimentare mondiale (FAO)"
+    },
+    {
+      "id": "2004-FIN-1798559929684-4",
+      "year": 2004,
+      "country": "Finlandia",
+      "title": "Allargamento dell'Unione Europea"
+    },
+    {
+      "id": "2004-VAT-1798559929684-5",
+      "year": 2004,
+      "country": "Vaticano",
+      "title": "75º anniversario dello Stato della Città del Vaticano"
+    },
+    {
+      "id": "2005-SAN-1798559968831-4",
+      "year": 2005,
+      "country": "San Marino",
+      "title": "400° anniversario della pubblicazione del 'Don Chisciotte' di Miguel de Cervantes"
+    },
+    {
+      "id": "2005-SPA-1798559968831-5",
+      "year": 2005,
+      "country": "Spagna",
+      "title": "400° anniversario della prima edizione del romanzo 'El ingenioso hidalgo Don Quijote de la Mancha'"
+    },
+    {
+      "id": "2006-GER-1798559978678-0",
+      "year": 2006,
+      "country": "Germania",
+      "title": "Amburgo (Serie La Germania e i suoi Stati Federati)"
+    },
+    {
+      "id": "2006-LUS-1798559978678-1",
+      "year": 2006,
+      "country": "Lussemburgo",
+      "title": "50º compleanno del Granduca Erede Guglielmo e 85º anniversario della nascita del Granduca Giovanni"
+    },
+    {
+      "id": "2006-BEL-1798559978678-2",
+      "year": 2006,
+      "country": "Belgio",
+      "title": "Atomium di Bruxelles"
+    },
+    {
+      "id": "2006-FIN-1798559978678-4",
+      "year": 2006,
+      "country": "Finlandia",
+      "title": "100º anniversario del suffragio universale e paritario"
+    },
+    {
+      "id": "2006-CIT-1798559978678-5",
+      "year": 2006,
+      "country": "Città del Vaticano",
+      "title": "500º anniversario della Guardia Svizzera Pontificia"
+    },
+    {
+      "id": "2006-SAN-1798559978678-6",
+      "year": 2006,
+      "country": "San Marino",
+      "title": "500º anniversario della morte di Cristoforo Colombo"
+    },
+    {
+      "id": "2007-EMI-1798559986199-0",
+      "year": 2007,
+      "country": "Emissione Comune",
+      "title": "50º anniversario dei Trattati di Roma"
+    },
+    {
+      "id": "2007-GER-1798559986199-1",
+      "year": 2007,
+      "country": "Germania",
+      "title": "Castello di Schwerin (Meclemburgo-Pomerania Anteriore)"
+    },
+    {
+      "id": "2007-BEL-1798559986199-3",
+      "year": 2007,
+      "country": "Belgio",
+      "title": "50º anniversario del Trattato di Roma (versione belga)"
+    },
+    {
+      "id": "2007-SPA-1798559986199-4",
+      "year": 2007,
+      "country": "Spagna",
+      "title": "Trattati di Roma (versione spagnola)"
+    },
+    {
+      "id": "2007-FRA-1798559986199-5",
+      "year": 2007,
+      "country": "Francia",
+      "title": "Trattati di Roma (versione francese)"
+    },
+    {
+      "id": "2007-ITA-1798559986199-6",
+      "year": 2007,
+      "country": "Italia",
+      "title": "Trattati di Roma (versione italiana)"
+    },
+    {
+      "id": "2007-LUS-1798559986199-7",
+      "year": 2007,
+      "country": "Lussemburgo",
+      "title": "Trattati di Roma (versione lussemburghese)"
+    },
+    {
+      "id": "2007-PAE-1798559986199-8",
+      "year": 2007,
+      "country": "Paesi Bassi",
+      "title": "Trattati di Roma (versione olandese)"
+    },
+    {
+      "id": "2007-AUS-1798559986199-9",
+      "year": 2007,
+      "country": "Austria",
+      "title": "Trattati di Roma (versione austriaca)"
+    },
+    {
+      "id": "2007-POR-1798559986199-10",
+      "year": 2007,
+      "country": "Portogallo",
+      "title": "Trattati di Roma (versione portoghese)"
+    },
+    {
+      "id": "2007-FIN-1798559986199-11",
+      "year": 2007,
+      "country": "Finlandia",
+      "title": "Trattati di Roma (versione finlandese)"
+    },
+    {
+      "id": "2007-GER-1798559986199-12",
+      "year": 2007,
+      "country": "Germania",
+      "title": "Trattati di Roma (versione tedesca)"
+    },
+    {
+      "id": "2007-SAN-1798559986199-13",
+      "year": 2007,
+      "country": "San Marino",
+      "title": "200º anniversario della nascita di Giuseppe Garibaldi"
+    },
+    {
+      "id": "2007-MON-1798559986199-14",
+      "year": 2007,
+      "country": "Monaco",
+      "title": "25º anniversario della morte della Principessa Grace Kelly"
+    },
+    {
+      "id": "2007-POR-1798559986199-15",
+      "year": 2007,
+      "country": "Portogallo",
+      "title": "Presidenza di turno del Consiglio dell'Unione Europea"
+    },
+    {
+      "id": "2007-VAT-1798559986199-16",
+      "year": 2007,
+      "country": "Vaticano",
+      "title": "80º natalizio di Papa Benedetto XVI"
+    },
+    {
+      "id": "2007-FIN-1798559986199-17",
+      "year": 2007,
+      "country": "Finlandia",
+      "title": "90º anniversario dell'indipendenza della Finlandia"
+    },
+    {
+      "id": "2007-GRE-1798559986199-18",
+      "year": 2007,
+      "country": "Grecia",
+      "title": "2º centenario della nascita di Ioannis Kapodistrias"
+    },
+    {
+      "id": "2007-SLO-1798559986199-19",
+      "year": 2007,
+      "country": "Slovenia",
+      "title": "Trattati di Roma (versione slovena)"
+    },
+    {
+      "id": "2008-ITA-1798559994924-3",
+      "year": 2008,
+      "country": "Italia",
+      "title": "60º anniversario della Dichiarazione universale dei diritti umani"
+    },
+    {
+      "id": "2008-BEL-1798559994924-4",
+      "year": 2008,
+      "country": "Belgio",
+      "title": "60º anniversario della Dichiarazione universale dei diritti umani"
+    },
+    {
+      "id": "2008-FIN-1798559994924-5",
+      "year": 2008,
+      "country": "Finlandia",
+      "title": "60º anniversario della Dichiarazione universale dei diritti umani"
+    },
+    {
+      "id": "2008-POR-1798559994924-7",
+      "year": 2008,
+      "country": "Portogallo",
+      "title": "60º anniversario della Dichiarazione universale dei diritti umani"
+    },
+    {
+      "id": "2008-VAT-1798559994924-8",
+      "year": 2008,
+      "country": "Vaticano",
+      "title": "Anno paolino"
+    },
+    {
+      "id": "2008-SLO-1798559994924-9",
+      "year": 2008,
+      "country": "Slovenia",
+      "title": "500º anniversario della nascita di Primož Trubar"
+    },
+    {
+      "id": "2011-GER-1798560012280-2",
+      "year": 2011,
+      "country": "Germania",
+      "title": "Duomo di Colonia - Renania Settentrionale-Vestfalia (Serie Bundesländer)"
+    },
+    {
+      "id": "2011-SPA-1798560012280-3",
+      "year": 2011,
+      "country": "Spagna",
+      "title": "Cortile dei Leoni dell'Alhambra a Granada (Patrimonio dell'UNESCO)"
+    },
+    {
+      "id": "2011-GRE-1798560012280-4",
+      "year": 2011,
+      "country": "Grecia",
+      "title": "XIII Giochi Mondiali estivi Special Olympics 2011"
+    },
+    {
+      "id": "2011-MON-1798560012280-7",
+      "year": 2011,
+      "country": "Monaco",
+      "title": "Matrimonio del Principe Alberto II e Charlene Wittstock"
+    },
+    {
+      "id": "2011-BEL-1798560012280-8",
+      "year": 2011,
+      "country": "Belgio",
+      "title": "100° anniversario della Giornata Internazionale della Donna"
+    },
+    {
+      "id": "2011-FIN-1798560012280-9",
+      "year": 2011,
+      "country": "Finlandia",
+      "title": "200° anniversario della Banca di Finlandia"
+    },
+    {
+      "id": "2011-MAL-1798560012280-11",
+      "year": 2011,
+      "country": "Malta",
+      "title": "Prima elezione dei rappresentanti del Consiglio legislativo nel 1849"
+    },
+    {
+      "id": "2012-EMI-1798560021238-0",
+      "year": 2012,
+      "country": "Emissione Comune",
+      "title": "10° anniversario dell'introduzione delle banconote e delle monete in euro"
+    },
+    {
+      "id": "2012-GER-1798560021238-2",
+      "year": 2012,
+      "country": "Germania",
+      "title": "Castello di Neuschwanstein (Baviera) - Serie 'Landers'"
+    },
+    {
+      "id": "2012-FRA-1798560021238-4",
+      "year": 2012,
+      "country": "Francia",
+      "title": "100° anniversario della nascita dell'abate Pierre"
+    },
+    {
+      "id": "2012-ITA-1798560021238-5",
+      "year": 2012,
+      "country": "Italia",
+      "title": "100° anniversario della morte di Giovanni Pascoli"
+    },
+    {
+      "id": "2012-LUS-1798560021238-6",
+      "year": 2012,
+      "country": "Lussemburgo",
+      "title": "100° anniversario della morte del Granduca Guglielmo IV"
+    },
+    {
+      "id": "2012-LUS-1798560021238-7",
+      "year": 2012,
+      "country": "Lussemburgo",
+      "title": "Nozze di nozze del Granduca Ereditario Guglielmo e della Contessa Stéphanie de Lannoy"
+    },
+    {
+      "id": "2012-MAL-1798560021238-8",
+      "year": 2012,
+      "country": "Malta",
+      "title": "maggioranza della rappresentanza istituzionale del 1921"
+    },
+    {
+      "id": "2012-POR-1798560021238-10",
+      "year": 2012,
+      "country": "Portogallo",
+      "title": "Guimarães - Capitale Europea della Cultura"
+    },
+    {
+      "id": "2012-SAN-1798560021238-11",
+      "year": 2012,
+      "country": "San Marino",
+      "title": "10° anniversario dell'introduzione dell'euro"
+    },
+    {
+      "id": "2014-SPA-1798560106250-0",
+      "year": 2014,
+      "country": "Spagna",
+      "title": "Parco Güell - Opere di Antoni Gaudí (Patrimonio dell'Umanità UNESCO)"
+    },
+    {
+      "id": "2014-FRA-1798560106250-1",
+      "year": 2014,
+      "country": "Francia",
+      "title": "70º anniversario dello sbarco in Normandia (D-Day)"
+    },
+    {
+      "id": "2014-ITA-1798560106250-2",
+      "year": 2014,
+      "country": "Italia",
+      "title": "200º anniversario della fondazione dell'Arma dei Carabinieri"
+    },
+    {
+      "id": "2014-BEL-1798560106250-3",
+      "year": 2014,
+      "country": "Belgio",
+      "title": "150º anniversario della Croce Rossa del Belgio"
+    },
+    {
+      "id": "2014-LET-1798560106250-4",
+      "year": 2014,
+      "country": "Lettonia",
+      "title": "Riga, Capitale Europea della Cultura 2014"
+    },
+    {
+      "id": "2014-POR-1798560106250-5",
+      "year": 2014,
+      "country": "Portogallo",
+      "title": "40ª anniversario della Rivoluzione dei Garofani"
+    },
+    {
+      "id": "2014-GER-1798560106250-6",
+      "year": 2014,
+      "country": "Germania",
+      "title": "Bassa Sassonia - Serie Bundesländer (Chiesa di San Michele a Hildesheim)"
+    },
+    {
+      "id": "2014-FRA-1798560106250-7",
+      "year": 2014,
+      "country": "Francia",
+      "title": "Giornata Mondiale contro l'AIDS"
+    },
+    {
+      "id": "2014-MAL-1798560106250-8",
+      "year": 2014,
+      "country": "Malta",
+      "title": "200º anniversario della Forza di Polizia Maltese"
+    },
+    {
+      "id": "2014-ITA-1798560106250-9",
+      "year": 2014,
+      "country": "Italia",
+      "title": "450º anniversario della nascita di Galileo Galilei"
+    },
+    {
+      "id": "2014-LUS-1798560106250-10",
+      "year": 2014,
+      "country": "Lussemburgo",
+      "title": "175º anniversario dell'indipendenza del Lussemburgo"
+    },
+    {
+      "id": "2014-SLO-1798560106250-11",
+      "year": 2014,
+      "country": "Slovacchia",
+      "title": "5ª anniversario dell'adesione all'Unione economica e monetaria"
+    },
+    {
+      "id": "2014-SAN-1798560106250-12",
+      "year": 2014,
+      "country": "San Marino",
+      "title": "900º anniversario della fondazione della Repubblica (Città di San Marino)"
+    },
+    {
+      "id": "2014-BEL-1798560106250-13",
+      "year": 2014,
+      "country": "Belgio",
+      "title": "100º anniversario dell'inizio della Prima Guerra Mondiale"
+    },
+    {
+      "id": "2014-AND-1798560106250-14",
+      "year": 2014,
+      "country": "Andorra",
+      "title": "20ª anniversario dell'adesione di Andorra al Consiglio d'Europa"
+    },
+    {
+      "id": "2014-MAL-1798560106250-15",
+      "year": 2014,
+      "country": "Malta",
+      "title": "Prima elezione dei rappresentanti locali nel 1849 - Serie costituzionale"
+    },
+    {
+      "id": "2014-FIN-1798560106250-16",
+      "year": 2014,
+      "country": "Finlandia",
+      "title": "100º anniversario della nascita della scrittrice e artista Tove Jansson"
+    },
+    {
+      "id": "2014-POR-1798560106250-17",
+      "year": 2014,
+      "country": "Portogallo",
+      "title": "Il Podio della Famiglia - Internazionale dell'Agricoltura Familiare"
+    },
+    {
+      "id": "2014-EST-1798560106250-18",
+      "year": 2014,
+      "country": "Estonia",
+      "title": "90ª anniversario della fondazione della Banca d'Estonia (Eesti Pank)"
+    },
+    {
+      "id": "2014-SAN-1798560106250-19",
+      "year": 2014,
+      "country": "San Marino",
+      "title": "500º anniversario della scomparsa di Donato Bramante"
+    },
+    {
+      "id": "2014-VAT-1798560106250-20",
+      "year": 2014,
+      "country": "Vaticano",
+      "title": "IV centenario della morte di Donato Bramante"
+    },
+    {
+      "id": "2014-SPA-1798560106250-21",
+      "year": 2014,
+      "country": "Spagna",
+      "title": "Abdicazione di Re Juan Carlos I e proclamazione di Re Felipe VI"
+    },
+    {
+      "id": "2014-LUS-1798560106250-22",
+      "year": 2014,
+      "country": "Lussemburgo",
+      "title": "50º anniversario dell'ascesa al trono del Granduca Giovanni"
+    },
+    {
+      "id": "2014-GRE-1798560106250-23",
+      "year": 2014,
+      "country": "Grecia",
+      "title": "400º anniversario della morte di El Greco"
+    },
+    {
+      "id": "2014-GRE-1798560106250-24",
+      "year": 2014,
+      "country": "Grecia",
+      "title": "150º anniversario dell'unione delle Isole Ionie alla Grecia"
+    },
+    {
+      "id": "2014-MON-1798560106250-26",
+      "year": 2014,
+      "country": "Monaco",
+      "title": "20ª anniversario dell'adesione di Monaco all'ONU"
+    },
+    {
+      "id": "2015-LIT-1798560118062-0",
+      "year": 2015,
+      "country": "Lituania",
+      "title": "Presidenza lituana del Consiglio dell'Unione europea"
+    },
+    {
+      "id": "2015-GER-1798560118062-1",
+      "year": 2015,
+      "country": "Germania",
+      "title": "Chiesa di San Paolo a Francoforte sul Meno (Serie Bundesländer)"
+    },
+    {
+      "id": "2015-FRA-1798560118062-2",
+      "year": 2015,
+      "country": "Francia",
+      "title": "70 anni di pace in Europa"
+    },
+    {
+      "id": "2015-SPA-1798560118062-3",
+      "year": 2015,
+      "country": "Spagna",
+      "title": "Grotta di Altamira (Patrimonio dell'UNESCO)"
+    },
+    {
+      "id": "2015-LUS-1798560118062-4",
+      "year": 2015,
+      "country": "Lussemburgo",
+      "title": "15. anniversario dell'ascesa al trono del Granduca Enrico"
+    },
+    {
+      "id": "2015-MAL-1798560118062-5",
+      "year": 2015,
+      "country": "Malta",
+      "title": "100 anni dall'istituzione del primo volo da Malta"
+    },
+    {
+      "id": "2015-FRA-1798560118062-6",
+      "year": 2015,
+      "country": "Francia",
+      "title": "Festa della Musica"
+    },
+    {
+      "id": "2015-BEL-1798560118062-7",
+      "year": 2015,
+      "country": "Belgio",
+      "title": "Anno europeo dello sviluppo"
+    },
+    {
+      "id": "2015-SAN-1798560118062-8",
+      "year": 2015,
+      "country": "San Marino",
+      "title": "750º anniversario della nascita di Dante Alighieri"
+    },
+    {
+      "id": "2015-LET-1798560118062-9",
+      "year": 2015,
+      "country": "Lettonia",
+      "title": "Presidenza lettone del Consiglio dell'Unione europea"
+    },
+    {
+      "id": "2015-EST-1798560118062-10",
+      "year": 2015,
+      "country": "Estonia",
+      "title": "150º anniversario della nascita di Jaan Poska"
+    },
+    {
+      "id": "2015-SPA-1798560118062-11",
+      "year": 2015,
+      "country": "Spagna",
+      "title": "Parco Nazionale della Sierra de Atapuerca (Patrimonio dell'UNESCO)"
+    },
+    {
+      "id": "2015-FIN-1798560118062-12",
+      "year": 2015,
+      "country": "Finlandia",
+      "title": "150º anniversario della nascita del compositore Jean Sibelius"
+    },
+    {
+      "id": "2015-POR-1798560118062-13",
+      "year": 2015,
+      "country": "Portogallo",
+      "title": "150º anniversario della Croce Rossa Portoghese"
+    },
+    {
+      "id": "2015-ITA-1798560118062-14",
+      "year": 2015,
+      "country": "Italia",
+      "title": "750º anniversario della nascita di Dante Alighieri"
+    },
+    {
+      "id": "2015-POR-1798560118062-15",
+      "year": 2015,
+      "country": "Portogallo",
+      "title": "500º anniversario delle prime comunicazioni portoghesi con Timor"
+    },
+    {
+      "id": "2015-MON-1798560118062-16",
+      "year": 2015,
+      "country": "Monaco",
+      "title": "800º anniversario della costruzione del primo castello sulla rocca"
+    },
+    {
+      "id": "2015-SLO-1798560118062-17",
+      "year": 2015,
+      "country": "Slovacchia",
+      "title": "200º anniversario della nascita di Ľudovít Štúr"
+    },
+    {
+      "id": "2015-ITA-1798560118062-18",
+      "year": 2015,
+      "country": "Italia",
+      "title": "Esposizione Universale di Milano 2015 (EXPO Milano 2015)"
+    },
+    {
+      "id": "2015-MAL-1798560118062-19",
+      "year": 2015,
+      "country": "Malta",
+      "title": "Repubblica di Malta 1974"
+    },
+    {
+      "id": "2015-VAT-1798560118062-20",
+      "year": 2015,
+      "country": "Vaticano",
+      "title": "VIII Incontro Mondiale delle Famiglie"
+    },
+    {
+      "id": "2015-LIT-1798560118062-21",
+      "year": 2015,
+      "country": "Lituania",
+      "title": "Lingua lituana"
+    },
+    {
+      "id": "2015-SAN-1798560118062-22",
+      "year": 2015,
+      "country": "San Marino",
+      "title": "25º anniversario della caduta del Muro di Berlino"
+    },
+    {
+      "id": "2015-LUS-1798560118062-23",
+      "year": 2015,
+      "country": "Lussemburgo",
+      "title": "125º anniversario della dinastia di Nassau-Weilburg"
+    },
+    {
+      "id": "2015-LET-1798560118062-24",
+      "year": 2015,
+      "country": "Lettonia",
+      "title": "Natura protetta: la cicogna nera"
+    },
+    {
+      "id": "2015-AND-1798560118062-26",
+      "year": 2015,
+      "country": "Andorra",
+      "title": "25º anniversario della firma dell'Accordo doganale con l'Unione europea"
+    },
+    {
+      "id": "2015-AND-1798560118062-27",
+      "year": 2015,
+      "country": "Andorra",
+      "title": "30º anniversario della maggiore età e dei diritti politici a 18 anni"
+    },
+    {
+      "id": "2015-EMI-1798560118062-28",
+      "year": 2015,
+      "country": "Emissione Comune",
+      "title": "30º anniversario della Bandiera dell'Unione Europea (Austria)"
+    },
+    {
+      "id": "2016-EMI-1798560172733-0",
+      "year": 2016,
+      "country": "Emissione Comune",
+      "title": "30º anniversario della bandiera dell'Unione europea"
+    },
+    {
+      "id": "2016-AND-1798560172733-1",
+      "year": 2016,
+      "country": "Andorra",
+      "title": "25º anniversario delle prime trasmissioni radiotelevisive di Andorra Ràdio i Televisió d'Andorra"
+    },
+    {
+      "id": "2016-AND-1798560172733-2",
+      "year": 2016,
+      "country": "Andorra",
+      "title": "150º anniversario della Nuova Riforma del 1866"
+    },
+    {
+      "id": "2016-AUS-1798560172733-3",
+      "year": 2016,
+      "country": "Austria",
+      "title": "200º anniversario della Banca Nazionale Austriaca"
+    },
+    {
+      "id": "2016-BEL-1798560172733-4",
+      "year": 2016,
+      "country": "Belgio",
+      "title": "Giochi della XXXI Olimpiade a Rio de Janeiro"
+    },
+    {
+      "id": "2016-BEL-1798560172733-5",
+      "year": 2016,
+      "country": "Belgio",
+      "title": "Giornata internazionale dei bambini scomparsi"
+    },
+    {
+      "id": "2016-CIP-1798560172733-6",
+      "year": 2016,
+      "country": "Cipro",
+      "title": "Presidenza cipriota del Consiglio dell'Unione europea nel 2012"
+    },
+    {
+      "id": "2016-EST-1798560172733-7",
+      "year": 2016,
+      "country": "Estonia",
+      "title": "100º anniversario della nascita di Paul Keres"
+    },
+    {
+      "id": "2016-FIN-1798560172733-8",
+      "year": 2016,
+      "country": "Finlandia",
+      "title": "90º anniversario della morte di Eino Leino"
+    },
+    {
+      "id": "2016-FIN-1798560172733-9",
+      "year": 2016,
+      "country": "Finlandia",
+      "title": "100º anniversario della nascita di Georg Henrik von Wright"
+    },
+    {
+      "id": "2016-FRA-1798560172733-10",
+      "year": 2016,
+      "country": "Francia",
+      "title": "Campionato europeo di calcio UEFA 2016"
+    },
+    {
+      "id": "2016-FRA-1798560172733-11",
+      "year": 2016,
+      "country": "Francia",
+      "title": "100º anniversario della nascita di François Mitterrand"
+    },
+    {
+      "id": "2016-GER-1798560172733-12",
+      "year": 2016,
+      "country": "Germania",
+      "title": "Vestfalia - Serie \"I sedici Stati federati\""
+    },
+    {
+      "id": "2016-GRE-1798560172733-13",
+      "year": 2016,
+      "country": "Grecia",
+      "title": "120º anniversario della nascita di Dimitri Mitropoulos"
+    },
+    {
+      "id": "2016-GRE-1798560172733-14",
+      "year": 2016,
+      "country": "Grecia",
+      "title": "Monastero di Arkadi"
+    },
+    {
+      "id": "2016-IRL-1798560172733-15",
+      "year": 2016,
+      "country": "Irlanda",
+      "title": "100º anniversario della rivolta di Pasqua"
+    },
+    {
+      "id": "2016-ITA-1798560172733-16",
+      "year": 2016,
+      "country": "Italia",
+      "title": "2200º anniversario della morte di Tito Maccio Plauto"
+    },
+    {
+      "id": "2016-ITA-1798560172733-17",
+      "year": 2016,
+      "country": "Italia",
+      "title": "900º anniversario della fondazione della Basilica di San Marco a Venezia"
+    },
+    {
+      "id": "2016-LET-1798560172733-18",
+      "year": 2016,
+      "country": "Lettonia",
+      "title": "Industria lattiero-casearia lettone"
+    },
+    {
+      "id": "2016-LET-1798560172733-19",
+      "year": 2016,
+      "country": "Lettonia",
+      "title": "Regione di Vidzeme"
+    },
+    {
+      "id": "2016-LIT-1798560172733-20",
+      "year": 2016,
+      "country": "Lituania",
+      "title": "Cultura baltica"
+    },
+    {
+      "id": "2016-LUS-1798560172733-21",
+      "year": 2016,
+      "country": "Lussemburgo",
+      "title": "50º anniversario del Granducato di Lussemburgo"
+    },
+    {
+      "id": "2016-MAL-1798560172733-22",
+      "year": 2016,
+      "country": "Malta",
+      "title": "Temi di solidarietà - Preistoria maltese (Ġgantija)"
+    },
+    {
+      "id": "2016-MAL-1798560172733-23",
+      "year": 2016,
+      "country": "Malta",
+      "title": "Torri di marcia - Torre di Ġordan"
+    },
+    {
+      "id": "2016-MON-1798560172733-24",
+      "year": 2016,
+      "country": "Monaco",
+      "title": "150º anniversario della fondazione di Monaco-Ville da parte di Carlo III"
+    },
+    {
+      "id": "2016-POR-1798560172733-25",
+      "year": 2016,
+      "country": "Portogallo",
+      "title": "Giochi della XXXI Olimpiade a Rio de Janeiro"
+    },
+    {
+      "id": "2016-POR-1798560172733-26",
+      "year": 2016,
+      "country": "Portogallo",
+      "title": "50º anniversario del ponte 25 Aprile"
+    },
+    {
+      "id": "2016-SAN-1798560172733-27",
+      "year": 2016,
+      "country": "San Marino",
+      "title": "550º anniversario della morte di Donatello"
+    },
+    {
+      "id": "2016-SAN-1798560172733-28",
+      "year": 2016,
+      "country": "San Marino",
+      "title": "400º anniversario della morte di William Shakespeare"
+    },
+    {
+      "id": "2016-SLO-1798560172733-29",
+      "year": 2016,
+      "country": "Slovacchia",
+      "title": "Prima presidenza slovacca del Consiglio dell'Unione europea"
+    },
+    {
+      "id": "2016-SLO-1798560172733-30",
+      "year": 2016,
+      "country": "Slovenia",
+      "title": "25º anniversario dell'indipendenza della Slovenia"
+    },
+    {
+      "id": "2016-SPA-1798560172733-31",
+      "year": 2016,
+      "country": "Spagna",
+      "title": "Patrimonio dell'umanità UNESCO - Città vecchia di Segovia e gli acquedotti romani"
+    },
+    {
+      "id": "2016-VAT-1798560172733-32",
+      "year": 2016,
+      "country": "Vaticano",
+      "title": "Bicentenario del Corpo della Gendarmeria dello Stato della Città del Vaticano"
+    },
+    {
+      "id": "2016-VAT-1798560172733-33",
+      "year": 2016,
+      "country": "Vaticano",
+      "title": "Giubileo straordinario della misericordia"
+    },
+    {
+      "id": "2019-GER-1798560307768-2",
+      "year": 2019,
+      "country": "Germania",
+      "title": "30° anniversario della caduta del Muro di Berlino"
+    },
+    {
+      "id": "2019-GER-1798560307768-3",
+      "year": 2019,
+      "country": "Germania",
+      "title": "70° anniversario della Costituzione federale tedesca (Bundesrat)"
+    },
+    {
+      "id": "2019-SPA-1798560307768-4",
+      "year": 2019,
+      "country": "Spagna",
+      "title": "Centro storico di Avila e chiese fuori le mura"
+    },
+    {
+      "id": "2019-GRE-1798560307768-5",
+      "year": 2019,
+      "country": "Grecia",
+      "title": "100 anni dalla nascita di Manolis Andronikos"
+    },
+    {
+      "id": "2019-GRE-1798560307768-6",
+      "year": 2019,
+      "country": "Grecia",
+      "title": "150 anni dalla morte di Andreas Kalvos"
+    },
+    {
+      "id": "2019-SAN-1798560307768-7",
+      "year": 2019,
+      "country": "San Marino",
+      "title": "500° anniversario della morte di Leonardo da Vinci"
+    },
+    {
+      "id": "2019-SAN-1798560307768-8",
+      "year": 2019,
+      "country": "San Marino",
+      "title": "550° anniversario della morte del Pinturicchio"
+    },
+    {
+      "id": "2019-VAT-1798560307768-9",
+      "year": 2019,
+      "country": "Vaticano",
+      "title": "90° anniversario dello Stato della Città del Vaticano"
+    },
+    {
+      "id": "2019-VAT-1798560307768-10",
+      "year": 2019,
+      "country": "Vaticano",
+      "title": "Anno internazionale della tavola periodica degli elementi chimici"
+    },
+    {
+      "id": "2019-MON-1798560307768-11",
+      "year": 2019,
+      "country": "Monaco",
+      "title": "200° anniversario della salita al trono del Principe Onorato V"
+    },
+    {
+      "id": "2019-AUS-1798560307768-14",
+      "year": 2019,
+      "country": "Austria",
+      "title": "100° anniversario della Costituzione federale austriaca"
+    },
+    {
+      "id": "2019-BEL-1798560307768-15",
+      "year": 2019,
+      "country": "Belgio",
+      "title": "60° anniversario della nascita di Tintin"
+    },
+    {
+      "id": "2019-EST-1798560307768-16",
+      "year": 2019,
+      "country": "Estonia",
+      "title": "150° anniversario del primo Festival della canzone estone"
+    },
+    {
+      "id": "2019-EST-1798560307768-17",
+      "year": 2019,
+      "country": "Estonia",
+      "title": "Cento anni dell'Università di Tartu in lingua estone"
+    },
+    {
+      "id": "2019-FIN-1798560307768-18",
+      "year": 2019,
+      "country": "Finlandia",
+      "title": "100° anniversario della Costituzione finlandese"
+    },
+    {
+      "id": "2019-LET-1798560307768-19",
+      "year": 2019,
+      "country": "Lettonia",
+      "title": "Il sole alzagiri"
+    },
+    {
+      "id": "2019-LIT-1798560307768-20",
+      "year": 2019,
+      "country": "Lituania",
+      "title": "Regioni lituane - Samogizia"
+    },
+    {
+      "id": "2019-LUS-1798560307768-21",
+      "year": 2019,
+      "country": "Lussemburgo",
+      "title": "100° anniversario dell'ascesa al trono della Granduchessa Carlotta"
+    },
+    {
+      "id": "2019-MAL-1798560307769-23",
+      "year": 2019,
+      "country": "Malta",
+      "title": "I templi preistorici di Ħaġar Qim"
+    },
+    {
+      "id": "2019-MAL-1798560307769-24",
+      "year": 2019,
+      "country": "Malta",
+      "title": "Natura e ambiente - Il furetto"
+    },
+    {
+      "id": "2019-POR-1798560307769-25",
+      "year": 2019,
+      "country": "Portogallo",
+      "title": "500° anniversario della circumnavigazione della Terra di Ferdinando Magellano"
+    },
+    {
+      "id": "2019-POR-1798560307769-26",
+      "year": 2019,
+      "country": "Portogallo",
+      "title": "600° anniversario della scoperta di Madera e Porto Santo"
+    },
+    {
+      "id": "2019-SLO-1798560307769-27",
+      "year": 2019,
+      "country": "Slovacchia",
+      "title": "100° anniversario della morte di Milan Rastislav Štefánik"
+    },
+    {
+      "id": "2019-SLO-1798560307769-28",
+      "year": 2019,
+      "country": "Slovenia",
+      "title": "100° anniversario dell'Università di Lubiana"
+    },
+    {
+      "id": "2020-FRA-1798560317451-0",
+      "year": 2020,
+      "country": "Francia",
+      "title": "50° anniversario della morte del Generale de Gaulle"
+    },
+    {
+      "id": "2020-GER-1798560317451-1",
+      "year": 2020,
+      "country": "Germania",
+      "title": "Palazzo di Sanssouci a Potsdam (Berlino)"
+    },
+    {
+      "id": "2020-SPA-1798560317451-2",
+      "year": 2020,
+      "country": "Spagna",
+      "title": "Architettura mudéjar in Aragona"
+    },
+    {
+      "id": "2020-GRE-1798560317451-3",
+      "year": 2020,
+      "country": "Grecia",
+      "title": "100 anni dall'unione della Tracia con la Grecia"
+    },
+    {
+      "id": "2020-SAN-1798560317451-5",
+      "year": 2020,
+      "country": "San Marino",
+      "title": "500° anniversario della morte di Raffaello Sanzio"
+    },
+    {
+      "id": "2020-VAT-1798560317451-6",
+      "year": 2020,
+      "country": "Vaticano",
+      "title": "500° anniversario della morte di Raffaello Sanzio"
+    },
+    {
+      "id": "2020-MON-1798560317451-7",
+      "year": 2020,
+      "country": "Monaco",
+      "title": "300° anniversario della nascita del Principe Onorario Onorato III"
+    },
+    {
+      "id": "2020-BEL-1798560317451-10",
+      "year": 2020,
+      "country": "Belgio",
+      "title": "Anno internazionale della salute delle piante"
+    },
+    {
+      "id": "2020-CIP-1798560317451-11",
+      "year": 2020,
+      "country": "Cipro",
+      "title": "30° anniversario dell'Istituto di neurologia e genetica di Cipro"
+    },
+    {
+      "id": "2020-EST-1798560317451-12",
+      "year": 2020,
+      "country": "Estonia",
+      "title": "100° anniversario del trattato di pace di Tartu"
+    },
+    {
+      "id": "2020-FIN-1798560317451-13",
+      "year": 2020,
+      "country": "Finlandia",
+      "title": "100° anniversario della nascita di Väinö Linna"
+    },
+    {
+      "id": "2020-LET-1798560317451-15",
+      "year": 2020,
+      "country": "Lettonia",
+      "title": "Centenario del riconoscimento de jure della Repubblica di Lettonia"
+    },
+    {
+      "id": "2020-LIT-1798560317451-16",
+      "year": 2020,
+      "country": "Lituania",
+      "title": "Colline della Lituania (regione di Aukštaitija)"
+    },
+    {
+      "id": "2020-LIT-1798560317451-17",
+      "year": 2020,
+      "country": "Lituania",
+      "title": "La collina delle croci"
+    },
+    {
+      "id": "2020-LUS-1798560317451-18",
+      "year": 2020,
+      "country": "Lussemburgo",
+      "title": "Bicentenario della nascita del Principe Enrico d'Orange-Nassau"
+    },
+    {
+      "id": "2020-LUS-1798560317451-19",
+      "year": 2020,
+      "country": "Lussemburgo",
+      "title": "50° anniversario della nascita del Principe Guglielmo del Lussemburgo"
+    },
+    {
+      "id": "2020-MAL-1798560317451-20",
+      "year": 2020,
+      "country": "Malta",
+      "title": "Tempio megalitico di Skorba"
+    },
+    {
+      "id": "2020-MAL-1798560317451-21",
+      "year": 2020,
+      "country": "Malta",
+      "title": "Giochi dei piccoli stati d'Europa - Malta"
+    },
+    {
+      "id": "2020-POR-1798560317451-22",
+      "year": 2020,
+      "country": "Portogallo",
+      "title": "750° anniversario dell'Università di Coimbra"
+    },
+    {
+      "id": "2020-POR-1798560317451-23",
+      "year": 2020,
+      "country": "Portogallo",
+      "title": "75 anni delle Nazioni Unite"
+    },
+    {
+      "id": "2020-SLO-1798560317451-24",
+      "year": 2020,
+      "country": "Slovacchia",
+      "title": "100° anniversario della fondazione della Banca Nazionale Slovacca (Banca di Cecoslovacchia)"
+    },
+    {
+      "id": "2020-SLO-1798560317451-25",
+      "year": 2020,
+      "country": "Slovenia",
+      "title": "500° anniversario della nascita di Adam Bohorič"
+    },
+    {
+      "id": "2021-EMI-1798560367489-0",
+      "year": 2021,
+      "country": "Emissione Comune",
+      "title": "30° anniversario dell'istituzione della bandiera europea"
+    },
+    {
+      "id": "2021-AND-1798560367489-1",
+      "year": 2021,
+      "country": "Andorra",
+      "title": "Prendersi cura dei nostri anziani"
+    },
+    {
+      "id": "2021-BEL-1798560367489-3",
+      "year": 2021,
+      "country": "Belgio",
+      "title": "100° anniversario dell'Unione economica tra Belgio e Lussemburgo"
+    },
+    {
+      "id": "2021-BEL-1798560367489-4",
+      "year": 2021,
+      "country": "Belgio",
+      "title": "500° anniversario della stesura dei primi statuti dell'amministrazione della zecca di Anversa e della prima coniazione della patacca"
+    },
+    {
+      "id": "2021-CIP-1798560367489-5",
+      "year": 2021,
+      "country": "Cipro",
+      "title": "30° anniversario dell'Università di Cipro"
+    },
+    {
+      "id": "2021-EST-1798560367489-6",
+      "year": 2021,
+      "country": "Estonia",
+      "title": "Il lupo, animale nazionale dell'Estonia"
+    },
+    {
+      "id": "2021-EST-1798560367489-7",
+      "year": 2021,
+      "country": "Estonia",
+      "title": "Finno-Ugrici e popoli uralici"
+    },
+    {
+      "id": "2021-FIN-1798560367489-8",
+      "year": 2021,
+      "country": "Finlandia",
+      "title": "100° anniversario dell'autonomia di Åland"
+    },
+    {
+      "id": "2021-FIN-1798560367489-9",
+      "year": 2021,
+      "country": "Finlandia",
+      "title": "Giornalismo investigativo e libertà di stampa in Finlandia"
+    },
+    {
+      "id": "2021-FRA-1798560367489-10",
+      "year": 2021,
+      "country": "Francia",
+      "title": "Giochi Olimpici di Parigi 2024 - La Semeuse"
+    },
+    {
+      "id": "2021-GER-1798560367489-11",
+      "year": 2021,
+      "country": "Germania",
+      "title": "Sassonia-Anhalt (Serie Bundesländer) - Duomo di Magdeburgo"
+    },
+    {
+      "id": "2021-GER-1798560367489-12",
+      "year": 2021,
+      "country": "Germania",
+      "title": "50° anniversario del Genocidio di Varsavia (Kniefall von Warschau)"
+    },
+    {
+      "id": "2021-GRE-1798560367489-13",
+      "year": 2021,
+      "country": "Grecia",
+      "title": "200° anniversario della rivoluzione greca"
+    },
+    {
+      "id": "2021-LET-1798560367489-16",
+      "year": 2021,
+      "country": "Lettonia",
+      "title": "100° anniversario del riconoscimento de jure della Repubblica di Lettonia"
+    },
+    {
+      "id": "2021-LIT-1798560367489-17",
+      "year": 2021,
+      "country": "Lituania",
+      "title": "Riserva della biosfera di Čepkeliai (Patrimonio naturale)"
+    },
+    {
+      "id": "2021-LIT-1798560367489-18",
+      "year": 2021,
+      "country": "Lituania",
+      "title": "La Dzūkija (Regioni etnografiche lituane)"
+    },
+    {
+      "id": "2021-LUS-1798560367489-19",
+      "year": 2021,
+      "country": "Lussemburgo",
+      "title": "100° anniversario della nascita del Granduca Giovanni"
+    },
+    {
+      "id": "2021-LUS-1798560367489-20",
+      "year": 2021,
+      "country": "Lussemburgo",
+      "title": "40° anniversario del matrimonio del Granduca Enrico e della Granduchessa Maria Teresa"
+    },
+    {
+      "id": "2021-MAL-1798560367489-21",
+      "year": 2021,
+      "country": "Malta",
+      "title": "Eroi della pandemia - Categoria di eroi sconosciuti"
+    },
+    {
+      "id": "2021-MAL-1798560367489-22",
+      "year": 2021,
+      "country": "Malta",
+      "title": "Tempio preistorico di Tarxien (Serie dei siti preistorici maltesi)"
+    },
+    {
+      "id": "2021-MON-1798560367489-23",
+      "year": 2021,
+      "country": "Monaco",
+      "title": "10周年 / 10° anniversario del matrimonio del Principe Alberto II e della Principessa Charlene"
+    },
+    {
+      "id": "2021-POR-1798560367489-24",
+      "year": 2021,
+      "country": "Portogallo",
+      "title": "Presidenza portoghese del Consiglio dell'Unione Europea"
+    },
+    {
+      "id": "2021-POR-1798560367489-25",
+      "year": 2021,
+      "country": "Portogallo",
+      "title": "Atleti olimpici portoghesi per i Giochi di Tokyo 2020"
+    },
+    {
+      "id": "2021-SAN-1798560367489-26",
+      "year": 2021,
+      "country": "San Marino",
+      "title": "500° anniversario della morte di Cima da Conegliano"
+    },
+    {
+      "id": "2021-SLO-1798560367489-28",
+      "year": 2021,
+      "country": "Slovacchia",
+      "title": "100° anniversario della nascita di Alexander Dubček"
+    },
+    {
+      "id": "2021-SLO-1798560367489-29",
+      "year": 2021,
+      "country": "Slovenia",
+      "title": "100° anniversario dell'istituzione della Galleria nazionale slovena"
+    },
+    {
+      "id": "2021-SPA-1798560367489-30",
+      "year": 2021,
+      "country": "Spagna",
+      "title": "Parco nazionale della Sierra de Garajonay (Serie UNESCO)"
+    },
+    {
+      "id": "2021-SPA-1798560367489-31",
+      "year": 2021,
+      "country": "Spagna",
+      "title": "Centenario dello stile architettonico Mudéjar a Teruel"
+    },
+    {
+      "id": "2021-VAT-1798560367489-32",
+      "year": 2021,
+      "country": "Vaticano",
+      "title": "700° anniversario della morte di Dante Alighieri"
+    },
+    {
+      "id": "2021-VAT-1798560367489-33",
+      "year": 2021,
+      "country": "Vaticano",
+      "title": "500° anniversario dell'alleanza di Roma con la Lega di Cognac (errato, 450° anniversario della nascita del Caravaggio o 500 anni della conversione di Sant'Ignazio)"
+    },
+    {
+      "id": "2022-FRA-1798560378903-0",
+      "year": 2022,
+      "country": "Francia",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-GER-1798560378903-1",
+      "year": 2022,
+      "country": "Germania",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-ITA-1798560378903-2",
+      "year": 2022,
+      "country": "Italia",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-SPA-1798560378903-3",
+      "year": 2022,
+      "country": "Spagna",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-GRE-1798560378903-4",
+      "year": 2022,
+      "country": "Grecia",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-BEL-1798560378903-5",
+      "year": 2022,
+      "country": "Belgio",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-CIP-1798560378903-6",
+      "year": 2022,
+      "country": "Cipro",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-EST-1798560378903-7",
+      "year": 2022,
+      "country": "Estonia",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-FIN-1798560378903-8",
+      "year": 2022,
+      "country": "Finlandia",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-IRL-1798560378903-9",
+      "year": 2022,
+      "country": "Irlanda",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-LET-1798560378903-10",
+      "year": 2022,
+      "country": "Lettonia",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-LIT-1798560378903-11",
+      "year": 2022,
+      "country": "Lituania",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-LUS-1798560378903-12",
+      "year": 2022,
+      "country": "Lussemburgo",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-MAL-1798560378903-13",
+      "year": 2022,
+      "country": "Malta",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-PAE-1798560378903-14",
+      "year": 2022,
+      "country": "Paesi Bassi",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-POR-1798560378903-15",
+      "year": 2022,
+      "country": "Portogallo",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-SLO-1798560378903-16",
+      "year": 2022,
+      "country": "Slovacchia",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-SLO-1798560378903-17",
+      "year": 2022,
+      "country": "Slovenia",
+      "title": "35° anniversario del Programma Erasmus"
+    },
+    {
+      "id": "2022-FRA-1798560378903-18",
+      "year": 2022,
+      "country": "Francia",
+      "title": "22° Giochi olimpici invernali di Parigi 2024 - La Semeuse"
+    },
+    {
+      "id": "2022-GER-1798560378903-19",
+      "year": 2022,
+      "country": "Germania",
+      "title": "Federalismo - Turingia (Serie 'Bundesländer II')"
+    },
+    {
+      "id": "2022-SPA-1798560378903-22",
+      "year": 2022,
+      "country": "Spagna",
+      "title": "Parco Nazionale di Garajonay (Serie 'Patrimonio dell'UNESCO')"
+    },
+    {
+      "id": "2022-SPA-1798560378903-23",
+      "year": 2022,
+      "country": "Spagna",
+      "title": "5° centenario della prima circumnavigazione della Terra"
+    },
+    {
+      "id": "2022-GRE-1798560378903-24",
+      "year": 2022,
+      "country": "Grecia",
+      "title": "200° anniversario della prima Costituzione greca"
+    },
+    {
+      "id": "2022-SAN-1798560378903-25",
+      "year": 2022,
+      "country": "San Marino",
+      "title": "500° anniversario della morte di Antonio Allegri detto Il Correggio"
+    },
+    {
+      "id": "2022-SAN-1798560378903-26",
+      "year": 2022,
+      "country": "San Marino",
+      "title": "200° anniversario della morte di Antonio Canova"
+    },
+    {
+      "id": "2022-VAT-1798560378903-27",
+      "year": 2022,
+      "country": "Vaticano",
+      "title": "125° anniversario della nascita di Papa Paolo VI"
+    },
+    {
+      "id": "2022-VAT-1798560378903-28",
+      "year": 2022,
+      "country": "Vaticano",
+      "title": "VIII centenario della fondazione dell'Università di Padova"
+    },
+    {
+      "id": "2022-MON-1798560378903-29",
+      "year": 2022,
+      "country": "Monaco",
+      "title": "150° anniversario della nascita del principe Luigi II"
+    },
+    {
+      "id": "2022-AND-1798560378903-30",
+      "year": 2022,
+      "country": "Andorra",
+      "title": "100° anniversario della prima incoronazione della Madonna di Meritxell"
+    },
+    {
+      "id": "2022-AND-1798560378903-31",
+      "year": 2022,
+      "country": "Andorra",
+      "title": "10° anniversario dell'entrata in vigore dell'accordo monetario tra Andorra e l'Unione europea"
+    },
+    {
+      "id": "2022-EST-1798560378903-32",
+      "year": 2022,
+      "country": "Estonia",
+      "title": "100° anniversario dell'Università di Tartu"
+    },
+    {
+      "id": "2022-EST-1798560378903-33",
+      "year": 2022,
+      "country": "Estonia",
+      "title": "Ucraina e libertà"
+    },
+    {
+      "id": "2022-FIN-1798560378903-34",
+      "year": 2022,
+      "country": "Finlandia",
+      "title": "100° anniversario del Balletto Nazionale di Finlandia"
+    },
+    {
+      "id": "2022-FIN-1798560378903-35",
+      "year": 2022,
+      "country": "Finlandia",
+      "title": "Ricerche climatiche in Finlandia"
+    },
+    {
+      "id": "2022-LET-1798560378903-36",
+      "year": 2022,
+      "country": "Lettonia",
+      "title": "100° anniversario della Banca di Lettonia"
+    },
+    {
+      "id": "2022-LIT-1798560378903-37",
+      "year": 2022,
+      "country": "Lituania",
+      "title": "100 anni di pallacanestro in Lituania"
+    },
+    {
+      "id": "2022-LIT-1798560378903-38",
+      "year": 2022,
+      "country": "Lituania",
+      "title": "Sussidiarietà e regioni lituane - Suvalkija"
+    },
+    {
+      "id": "2022-LUS-1798560378903-39",
+      "year": 2022,
+      "country": "Lussemburgo",
+      "title": "50° anniversario della bandiera lussemburghese"
+    },
+    {
+      "id": "2022-LUS-1798560378903-40",
+      "year": 2022,
+      "country": "Lussemburgo",
+      "title": "10° anniversario del matrimonio del Granduca Ereditario Guglielmo e della Granduchessa Ereditaria Stéphanie"
+    },
+    {
+      "id": "2022-MAL-1798560378903-41",
+      "year": 2022,
+      "country": "Malta",
+      "title": "Ipogeo di Hal Saflieni (Serie 'Siti preistorici maltesi')"
+    },
+    {
+      "id": "2022-MAL-1798560378903-42",
+      "year": 2022,
+      "country": "Malta",
+      "title": "Eroismo in Ucraina"
+    },
+    {
+      "id": "2022-POR-1798560378903-43",
+      "year": 2022,
+      "country": "Portogallo",
+      "title": "Vergara - 500 anni dalla prima circumnavigazione della Terra di Magellano ed Elcano"
+    },
+    {
+      "id": "2022-POR-1798560378903-44",
+      "year": 2022,
+      "country": "Portogallo",
+      "title": "Centenario della prima traversata aerea dell'Atlantico meridionale"
+    },
+    {
+      "id": "2022-SLO-1798560378903-45",
+      "year": 2022,
+      "country": "Slovacchia",
+      "title": "100° anniversario della prima partenza della Maratona internazionale di Košice"
+    },
+    {
+      "id": "2022-SLO-1798560378903-46",
+      "year": 2022,
+      "country": "Slovenia",
+      "title": "150° anniversario della nascita dell'architetto Jože Plečnik"
+    },
+    {
+      "id": "2022-BEL-1798560378903-47",
+      "year": 2022,
+      "country": "Belgio",
+      "title": "Settore sanitario (COVID-19)"
+    },
+    {
+      "id": "2024-EMI-1798560400184-0",
+      "year": 2024,
+      "country": "Emissione Comune",
+      "title": "Giochi della XXXIII Olimpiade di Parigi 2024"
+    },
+    {
+      "id": "2024-AND-1798560400184-1",
+      "year": 2024,
+      "country": "Andorra",
+      "title": "100º anniversario dello sci in Andorra"
+    },
+    {
+      "id": "2024-AND-1798560400184-2",
+      "year": 2024,
+      "country": "Andorra",
+      "title": "Campionati del mondo di ciclismo 2024"
+    },
+    {
+      "id": "2024-BEL-1798560400184-3",
+      "year": 2024,
+      "country": "Belgio",
+      "title": "Lotta contro il cancro"
+    },
+    {
+      "id": "2024-BEL-1798560400184-4",
+      "year": 2024,
+      "country": "Belgio",
+      "title": "Presidenza belga del Consiglio dell'Unione Europea"
+    },
+    {
+      "id": "2024-CRO-1798560400184-5",
+      "year": 2024,
+      "country": "Croazia",
+      "title": "Varaždin"
+    },
+    {
+      "id": "2024-EST-1798560400184-6",
+      "year": 2024,
+      "country": "Estonia",
+      "title": "Fiordaliso (fiore nazionale)"
+    },
+    {
+      "id": "2024-FIN-1798560400184-7",
+      "year": 2024,
+      "country": "Finlandia",
+      "title": "Elezioni e democrazia"
+    },
+    {
+      "id": "2024-FIN-1798560400184-8",
+      "year": 2024,
+      "country": "Finlandia",
+      "title": "Architettura di Gesellius, Lindgren, Saarinen"
+    },
+    {
+      "id": "2024-FRA-1798560400184-9",
+      "year": 2024,
+      "country": "Francia",
+      "title": "I Giochi Olimpici e Paralimpici di Parigi 2024: Ercole e la lotta"
+    },
+    {
+      "id": "2024-GER-1798560400184-10",
+      "year": 2024,
+      "country": "Germania",
+      "title": "Assia (Serie Bundesländer II)"
+    },
+    {
+      "id": "2024-GER-1798560400184-11",
+      "year": 2024,
+      "country": "Germania",
+      "title": "175º anniversario della Costituzione di Francoforte"
+    },
+    {
+      "id": "2024-GRE-1798560400184-12",
+      "year": 2024,
+      "country": "Grecia",
+      "title": "150º anniversario della nascita di Penelope Delta"
+    },
+    {
+      "id": "2024-GRE-1798560400184-13",
+      "year": 2024,
+      "country": "Grecia",
+      "title": "50 anni dal ripristino della democrazia in Grecia"
+    },
+    {
+      "id": "2024-ITA-1798560400184-15",
+      "year": 2024,
+      "country": "Italia",
+      "title": "250º anniversario della fondazione del Corpo della Guardia di Finanza"
+    },
+    {
+      "id": "2024-LET-1798560400184-16",
+      "year": 2024,
+      "country": "Lettonia",
+      "title": "Aglio nero lettone"
+    },
+    {
+      "id": "2024-LIT-1798560400184-17",
+      "year": 2024,
+      "country": "Lituania",
+      "title": "La canzone popolare lituana (Mažoji Lietuva)"
+    },
+    {
+      "id": "2024-LUS-1798560400184-18",
+      "year": 2024,
+      "country": "Lussemburgo",
+      "title": "175º anniversario della morte del Granduca Guglielmo II"
+    },
+    {
+      "id": "2024-LUS-1798560400184-19",
+      "year": 2024,
+      "country": "Lussemburgo",
+      "title": "100º anniversario dell'introduzione del franco lussemburghese con immagine del leone"
+    },
+    {
+      "id": "2024-MAL-1798560400184-20",
+      "year": 2024,
+      "country": "Malta",
+      "title": "La cittadella di Gozo"
+    },
+    {
+      "id": "2024-MAL-1798560400184-21",
+      "year": 2024,
+      "country": "Malta",
+      "title": "Ape domestica maltese"
+    },
+    {
+      "id": "2024-MON-1798560400184-22",
+      "year": 2024,
+      "country": "Monaco",
+      "title": "500º anniversario del trattato tra Monaco e la Spagna di Carlo V"
+    },
+    {
+      "id": "2024-POR-1798560400184-23",
+      "year": 2024,
+      "country": "Portogallo",
+      "title": "50º anniversario della rivoluzione dei garofani"
+    },
+    {
+      "id": "2024-POR-1798560400184-24",
+      "year": 2024,
+      "country": "Portogallo",
+      "title": "Partecipazione del Portogallo ai Giochi della XXXIII Olimpiade di Parigi 2024"
+    },
+    {
+      "id": "2024-SAN-1798560400184-25",
+      "year": 2024,
+      "country": "San Marino",
+      "title": "500º anniversario di Palazzo Pubblico"
+    },
+    {
+      "id": "2024-SAN-1798560400184-26",
+      "year": 2024,
+      "country": "San Marino",
+      "title": "50º anniversario della Dichiarazione dei diritti dei cittadini e dei principi fondamentali dell'ordinamento sammarinese"
+    },
+    {
+      "id": "2024-SLO-1798560400184-27",
+      "year": 2024,
+      "country": "Slovacchia",
+      "title": "100º anniversario della Maratona internazionale della pace di Košice"
+    },
+    {
+      "id": "2024-SPA-1798560400184-28",
+      "year": 2024,
+      "country": "Spagna",
+      "title": "Siviglia - Architettura (Patrimonio dell'UNESCO)"
+    },
+    {
+      "id": "2024-SPA-1798560400184-29",
+      "year": 2024,
+      "country": "Spagna",
+      "title": "Bicentenario della Polizia Nazionale spagnola"
+    },
+    {
+      "id": "2024-VAT-1798560400184-30",
+      "year": 2024,
+      "country": "Vaticano",
+      "title": "750º anniversario della morte di San Tommaso d'Aquino"
     }
   ],
   "ownedIds": [],
-  "updatedAt": "2026-12-29T15:50:40.245Z"
+  "updatedAt": "2026-12-29T16:07:22.470Z"
 }
